@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DJ CREJZOL</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;900&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17103a;--panel:#241a55;--ink:#f4f1ff;--hot:#ff3d8b;--sun:#ffc531}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,sans-serif}
+main,header,nav,footer{max-width:1040px;margin:auto;padding:20px}
+nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:var(--sun)}
+h1,h2{font-family:Unbounded,sans-serif;line-height:1.15}h1{font-size:clamp(2.2rem,8vw,5rem);margin:0}
+header{display:flex;gap:32px;align-items:center;flex-wrap:wrap-reverse;justify-content:space-between}
+#disc{width:min(300px,80vw);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#0b0720 0 3px,#2b2160 4px 6px);display:grid;place-items:center}
+#avatar{width:55%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,var(--hot),var(--sun)) center/cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card,form{background:var(--panel);border-radius:14px;padding:14px}
+iframe{width:100%;border:0;border-radius:8px;aspect-ratio:16/9}iframe.tt{aspect-ratio:9/16}audio{width:100%}
+form{display:grid;gap:10px;margin-bottom:16px}
+input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #6a5bb5;background:var(--bg);color:var(--ink)}
+button{background:var(--hot);border:0;color:#17103a;font-weight:700;cursor:pointer}
+[hidden]{display:none!important}
+
+body{background:radial-gradient(900px 600px at 85% 0,#5a1b7a,transparent),radial-gradient(700px 500px at 0 30%,#0f4c81,transparent),var(--bg)}
+nav{position:sticky;top:0;z-index:5;background:#17103ae6;backdrop-filter:blur(8px)}
+header{min-height:70vh}h1{font-size:clamp(2.6rem,10vw,6.5rem);text-shadow:5px 5px 0 var(--hot)}
+.card{border:1px solid #6a5bb5}section{margin-bottom:64px}
+#disc{box-shadow:0 0 70px #ff3d8b88;cursor:pointer}.spin{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.pads button{aspect-ratio:1;font-size:clamp(.8rem,3vw,1.4rem)}
+.pads button:nth-child(even){background:var(--sun)}.pads button:active{transform:scale(.93)}
+#szukaj{width:100%;margin-bottom:14px}textarea{width:100%;height:220px;background:#0b0720;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+
+:root{--bg:#07131f;--panel:#0e2234;--ink:#eafcff;--hot:#22e0d0;--sun:#ff7ad9}
+body{background:linear-gradient(160deg,#07131f,#10203f 45%,#2a0f3d) fixed}
+nav{background:#07131fe6}h1{color:var(--ink);text-shadow:0 0 18px var(--hot),6px 6px 0 var(--sun)}
+.card{border:1px solid #22e0d055;border-radius:22px;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 10px 36px #22e0d044}
+.card h3{font:700 1rem/1.35 Manrope,sans-serif}#disc{box-shadow:0 0 80px #22e0d077}
+button{color:#07131f}input,button{border-radius:30px}
+.play{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;overflow:hidden;border-radius:14px;background:linear-gradient(135deg,#22e0d0,#7a3cff,#ff7ad9)}
+.play.tt{aspect-ratio:9/16}.play img{width:100%;height:100%;object-fit:cover;display:block}.play [hidden]{display:none}
+.play span{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#07131fcc;color:var(--hot);font-size:26px}
+
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--logo) center/min(90vw,620px) no-repeat;border-radius:50%;opacity:.09;pointer-events:none}
+#avatar{width:80%;background-image:var(--logo)}
+.play img.logo{width:80%;height:auto;aspect-ratio:1;border-radius:50%;margin:auto}.play.tt{display:grid;place-items:center}
+:root{--logo:url("data:image/jpeg;base64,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")}
+</style>
+</head>
+<body>
+<nav><b>DJ CREJZOL</b><span><a href="#muzyka">Muzyka</a> &nbsp; <a href="#pady">Pady</a> &nbsp; <a href="#admin">Admin</a></span></nav>
+<header>
+ <div><h1>DJ<br>CREJZOL</h1><p>Witam serdecznie, tu DJ Crejzol 🔥🔥🔥</p>
+  <p><button id="share">Udostępnij stronę</button></p><small>Kliknij płytę albo klawisze 1–4 i zagraj.</small></div>
+ <div id="disc"><div id="avatar" role="img" aria-label="Zdjęcie DJ Crejzola"></div></div>
+</header>
+<main>
+ <section id="muzyka"><h2>Kawałki</h2><input id="szukaj" type="search" placeholder="Szukaj kawałka" aria-label="Szukaj kawałka"><div id="stale" class="grid">
+<div class="card" data-link="https://www.youtube.com/watch?v=Wpwtn7ESpu0"><h3>DJ Crejzol - Życie jest za krótkie 💖</h3><button type="button" class="play " data-src="https://www.youtube.com/embed/Wpwtn7ESpu0" aria-label="Odtwórz: DJ Crejzol - Życie jest za krótkie 💖"><img src="https://i.ytimg.com/vi/Wpwtn7ESpu0/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button></div>
+<div class="card" data-link="https://www.youtube.com/watch?v=jggTp2d7X1g"><h3>Dj Crejzol- Blisko Tak</h3><button type="button" class="play " data-src="https://www.youtube.com/embed/jggTp2d7X1g" aria-label="Odtwórz: Dj Crejzol- Blisko Tak"><img src="https://i.ytimg.com/vi/jggTp2d7X1g/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button></div>
+<div class="card" data-link="https://www.youtube.com/watch?v=gpn3lYMlGU0"><h3>Dj Crejzol - Królówka</h3><button type="button" class="play " data-src="https://www.youtube.com/embed/gpn3lYMlGU0" aria-label="Odtwórz: Dj Crejzol - Królówka"><img src="https://i.ytimg.com/vi/gpn3lYMlGU0/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button></div>
+<div class="card" data-link="https://www.youtube.com/watch?v=C8PR2FXOjRs"><h3>Dj Crejzol -Modle Się o Ciebie Dziewczyno</h3><button type="button" class="play " data-src="https://www.youtube.com/embed/C8PR2FXOjRs" aria-label="Odtwórz: Dj Crejzol -Modle Się o Ciebie Dziewczyno"><img src="https://i.ytimg.com/vi/C8PR2FXOjRs/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button></div>
+<div class="card" data-link="https://www.youtube.com/watch?v=9zhFcVz6d-Q"><h3>DJ Crejzol -Bliska 💖</h3><button type="button" class="play " data-src="https://www.youtube.com/embed/9zhFcVz6d-Q" aria-label="Odtwórz: DJ Crejzol -Bliska 💖"><img src="https://i.ytimg.com/vi/9zhFcVz6d-Q/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button></div>
+<div class="card" data-link="https://www.youtube.com/watch?v=C4c-RLmI-iI"><h3>Serce boli- dj crejzol</h3><button type="button" class="play " data-src="https://www.youtube.com/embed/C4c-RLmI-iI" aria-label="Odtwórz: Serce boli- dj crejzol"><img src="https://i.ytimg.com/vi/C4c-RLmI-iI/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button></div>
+<div class="card" data-link="https://www.youtube.com/shorts/dQmxsN4RR3s"><h3>DJ Crejzol - zielone włoskie orzechy</h3><button type="button" class="play tt" data-src="https://www.youtube.com/embed/dQmxsN4RR3s" aria-label="Odtwórz: DJ Crejzol - zielone włoskie orzechy"><img src="https://i.ytimg.com/vi/dQmxsN4RR3s/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button></div>
+<div class="card" data-link="https://www.youtube.com/shorts/j4zGt_SLoTE"><h3>Dj Crejzol -Ty piękna</h3><button type="button" class="play tt" data-src="https://www.youtube.com/embed/j4zGt_SLoTE" aria-label="Odtwórz: Dj Crejzol -Ty piękna"><img src="https://i.ytimg.com/vi/j4zGt_SLoTE/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button></div>
+<div class="card" data-link="https://www.youtube.com/shorts/mZsK1KOVw98"><h3>Dj Crejzol - dziękuję kochanie</h3><button type="button" class="play tt" data-src="https://www.youtube.com/embed/mZsK1KOVw98" aria-label="Odtwórz: Dj Crejzol - dziękuję kochanie"><img src="https://i.ytimg.com/vi/mZsK1KOVw98/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button></div>
+<div class="card" data-link="https://www.youtube.com/shorts/tjd-Xgq3z2M"><h3>szalała szalała-dj crejzol</h3><button type="button" class="play tt" data-src="https://www.youtube.com/embed/tjd-Xgq3z2M" aria-label="Odtwórz: szalała szalała-dj crejzol"><img src="https://i.ytimg.com/vi/tjd-Xgq3z2M/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button></div>
+<div class="card" data-link="https://www.tiktok.com/@crejzol33l/video/7709630073854348577"><h3>TikTok 1</h3><button type="button" class="play tt" data-src="https://www.tiktok.com/player/v1/7709630073854348577?description=1" aria-label="Odtwórz: TikTok 1"><img class="logo" alt=""><span>▶</span></button></div>
+<div class="card" data-link="https://www.tiktok.com/@crejzol33l/video/7703288042995420449"><h3>TikTok 2</h3><button type="button" class="play tt" data-src="https://www.tiktok.com/player/v1/7703288042995420449?description=1" aria-label="Odtwórz: TikTok 2"><img class="logo" alt=""><span>▶</span></button></div>
+<div class="card" data-link="https://www.tiktok.com/@crejzol33l/video/7720402288757558567"><h3>TikTok 3</h3><button type="button" class="play tt" data-src="https://www.tiktok.com/player/v1/7720402288757558567?description=1" aria-label="Odtwórz: TikTok 3"><img class="logo" alt=""><span>▶</span></button></div>
+<div class="card" data-link="https://www.tiktok.com/@crejzol33l/video/7717379458692435239"><h3>TikTok 4</h3><button type="button" class="play tt" data-src="https://www.tiktok.com/player/v1/7717379458692435239?description=1" aria-label="Odtwórz: TikTok 4"><img class="logo" alt=""><span>▶</span></button></div>
+<div class="card" data-link="https://www.tiktok.com/@crejzol33l/video/7712587461330816295"><h3>TikTok 5</h3><button type="button" class="play tt" data-src="https://www.tiktok.com/player/v1/7712587461330816295?description=1" aria-label="Odtwórz: TikTok 5"><img class="logo" alt=""><span>▶</span></button></div>
+<div class="card" data-link="https://www.tiktok.com/@crejzol33l/video/7706970834040065312"><h3>TikTok 6</h3><button type="button" class="play tt" data-src="https://www.tiktok.com/player/v1/7706970834040065312?description=1" aria-label="Odtwórz: TikTok 6"><img class="logo" alt=""><span>▶</span></button></div>
+<div class="card" data-link="https://www.tiktok.com/@crejzol33l/video/7700269712034319648"><h3>TikTok 7</h3><button type="button" class="play tt" data-src="https://www.tiktok.com/player/v1/7700269712034319648?description=1" aria-label="Odtwórz: TikTok 7"><img class="logo" alt=""><span>▶</span></button></div>
+<div class="card" data-link="https://www.tiktok.com/@crejzol33l/video/7689194769725115680"><h3>TikTok 8</h3><button type="button" class="play tt" data-src="https://www.tiktok.com/player/v1/7689194769725115680?description=1" aria-label="Odtwórz: TikTok 8"><img class="logo" alt=""><span>▶</span></button></div>
+</div>
+<div id="songs" class="grid"></div></section>
+ <section id="pady"><h2>Zagraj jak Crejzol</h2><div class="pads"><button>Stopa</button><button>Klask</button><button>Hi-hat</button><button>Syrena</button></div></section>
+ <section id="admin"><h2>Panel admina</h2>
+  <details id="setup"><summary>Kod SQL bazy (do wklejenia w Supabase)</summary><textarea id="sql" readonly>-- Uruchom raz w Supabase: SQL Editor -> New query -> Run
+create table admins (email text primary key);
+insert into admins values ('muchafabian999@gmail.com');
+alter table admins enable row level security;
+
+create function is_admin() returns boolean
+language sql security definer set search_path = public as
+$$ select exists(select 1 from admins where email = auth.jwt()->>'email') $$;
+
+create table songs (
+  id bigint generated always as identity primary key,
+  title text not null,
+  url text not null,
+  type text not null check (type in ('youtube','tiktok','mp3')),
+  created_at timestamptz default now()
+);
+create table profile (id int primary key check (id = 1), photo_url text);
+
+alter table songs enable row level security;
+alter table profile enable row level security;
+create policy "songs czytanie" on songs for select using (true);
+create policy "songs admin" on songs for all using (is_admin()) with check (is_admin());
+create policy "profil czytanie" on profile for select using (true);
+create policy "profil admin" on profile for all using (is_admin()) with check (is_admin());
+
+insert into storage.buckets (id, name, public) values ('media','media',true);
+create policy "media admin" on storage.objects for insert
+  with check (bucket_id = 'media' and is_admin());
+</textarea><button id="copy" type="button">Kopiuj SQL</button></details>
+  <form id="login"><input name="email" type="email" placeholder="E-mail" required><input name="pass" type="password" placeholder="Hasło" required><button>Zaloguj się</button></form>
+  <div id="panel" hidden>
+   <form id="add"><b>Dodaj kawałek</b><input name="title" placeholder="Tytuł" required>
+    <input name="url" type="url" placeholder="Link do filmu z YouTube lub TikToka">
+    <label>albo plik MP3 <input name="file" type="file" accept=".mp3,audio/mpeg"></label><button>Dodaj kawałek</button></form>
+   <form id="photo"><b>Zdjęcie profilowe</b><input name="file" type="file" accept="image/*" required><button>Zapisz zdjęcie</button></form>
+   <button id="logout">Wyloguj się</button>
+  </div>
+  <p id="msg" role="status"></p>
+ </section>
+</main>
+<footer>© DJ CREJZOL</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// WKLEJ SWOJE DANE z Supabase (Project Settings -> API). Nigdy nie wklejaj klucza service_role!
+const URL_SB='https://TWOJ-PROJEKT.supabase.co', KEY='TWOJ_KLUCZ_ANON';
+const $=s=>document.querySelector(s), say=t=>$('#msg').textContent=t;
+const ready=!URL_SB.includes('TWOJ') && window.supabase;
+const db=ready?supabase.createClient(URL_SB,KEY):null;
+let admin=false;
+
+function media(s){
+  let el, m;
+  if(s.type==='mp3'){el=document.createElement('audio');el.controls=true;el.src=s.url;return el}
+  el=document.createElement('iframe');el.allowFullscreen=true;el.title=s.title;el.referrerPolicy='strict-origin-when-cross-origin';
+  if(s.type==='tiktok'){m=s.url.match(/video\/(\d+)/);el.className='tt';el.src='https://www.tiktok.com/player/v1/'+m[1]}
+  else{m=s.url.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);el.src='https://www.youtube.com/embed/'+m[1]}
+  return el;
+}
+function type(u){
+  if(/(youtube\.com\/(watch\?.*v=|shorts\/)|youtu\.be\/)[\w-]{11}/.test(u))return 'youtube';
+  if(/tiktok\.com\/@[^/]+\/video\/\d+/.test(u))return 'tiktok';
+}
+async function load(){
+  const {data,error}=await db.from('songs').select('*').order('created_at',{ascending:false});
+  if(error)return say('Nie udało się wczytać kawałków: '+error.message);
+  if(data.length)$('#songs').replaceChildren(); else $('#songs').replaceChildren();
+  for(const s of data){
+    const c=document.createElement('div');c.className='card';
+    const h=document.createElement('h3');h.textContent=s.title;c.append(h);
+    try{c.append(media(s))}catch(e){}
+    if(admin){const b=document.createElement('button');b.textContent='Usuń';
+      b.onclick=async()=>{if(!confirm('Usunąć ten kawałek?'))return;const r=await db.from('songs').delete().eq('id',s.id);r.error?say(r.error.message):load()};c.append(b)}
+    $('#songs').append(c);
+  }
+  const p=await db.from('profile').select('photo_url').eq('id',1).maybeSingle();
+  if(p.data?.photo_url)$('#avatar').style.backgroundImage=`url("${p.data.photo_url}")`;
+}
+async function refresh(){
+  const {data}=await db.auth.getSession();
+  admin=false;
+  if(data.session){const r=await db.rpc('is_admin');admin=r.data===true;if(!admin)say('To konto nie jest adminem.')}
+  $('#panel').hidden=!admin;$('#login').hidden=admin;load();
+}
+async function upload(file){
+  const path=Date.now()+'-'+file.name.replace(/[^\w.]+/g,'_');
+  const {error}=await db.storage.from('media').upload(path,file);
+  if(error)throw error;
+  return db.storage.from('media').getPublicUrl(path).data.publicUrl;
+}
+function on(id,fn){$(id).onsubmit=async e=>{e.preventDefault();if(!db)return say('Najpierw wklej dane Supabase w pliku index.html.');
+  const f=e.target;say('Chwila…');try{await fn(f);f.reset()}catch(err){say('Błąd: '+err.message)}}}
+on('#login',async f=>{const {error}=await db.auth.signInWithPassword({email:f.email.value,password:f.pass.value});if(error)throw error;say('');await refresh()});
+on('#add',async f=>{
+  const file=f.file.files[0];let url=f.url.value.trim(),t;
+  if(file){url=await upload(file);t='mp3'}else t=type(url);
+  if(!t)throw new Error('Wklej pełny link do filmu (YouTube lub TikTok) albo wybierz MP3.');
+  const {error}=await db.from('songs').insert({title:f.title.value,url,type:t});if(error)throw error;
+  say('Dodano kawałek.');load()});
+on('#photo',async f=>{const url=await upload(f.file.files[0]);
+  const {error}=await db.from('profile').upsert({id:1,photo_url:url});if(error)throw error;say('Zapisano zdjęcie.');load()});
+$('#logout').onclick=async()=>{await db?.auth.signOut();say('Wylogowano.');refresh()};
+let ac;
+function hit(n){
+  ac=ac||new AudioContext();const t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);
+  const len=n===3?.8:n===2?.06:.25;g.gain.setValueAtTime(n===3?.2:.6,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  let s;
+  if(n===0||n===3){s=ac.createOscillator();if(n===3)s.type='sawtooth';s.frequency.setValueAtTime(n?500:150,t);
+    s.frequency.exponentialRampToValueAtTime(n?1100:40,t+len);s.connect(g)}
+  else{const buf=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    s=ac.createBufferSource();s.buffer=buf;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=n===2?7000:1200;s.connect(f);f.connect(g)}
+  s.start(t);s.stop(t+len);
+}
+document.querySelectorAll('.pads button').forEach((b,i)=>b.onclick=()=>hit(i));
+addEventListener('keydown',e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName)&&'1234'.includes(e.key))hit(+e.key-1)});
+$('#disc').onclick=()=>{$('#disc').classList.toggle('spin');hit(0)};
+$('#szukaj').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#muzyka .card').forEach(c=>c.hidden=!c.querySelector('h3').textContent.toLowerCase().includes(q))};
+$('#share').onclick=async()=>{try{navigator.share?await navigator.share({title:'DJ CREJZOL',url:location.href}):(await navigator.clipboard.writeText(location.href),$('#share').textContent='Skopiowano link')}catch(e){}};
+$('#copy').onclick=async()=>{$('#sql').select();try{await navigator.clipboard.writeText($('#sql').value);$('#copy').textContent='Skopiowano'}catch(e){$('#copy').textContent='Zaznaczone, naciśnij Ctrl+C'}};
+if(ready)$('#setup').remove();
+document.querySelectorAll('#stale .card[data-link*="tiktok"]').forEach(async c=>{
+  const u=c.dataset.link, api=u.includes('tiktok')?'https://www.tiktok.com/oembed?url=':'https://noembed.com/embed?url=';
+  try{const d=await(await fetch(api+encodeURIComponent(u))).json();
+    if(d.title){c.querySelector('h3').textContent=d.title;c.querySelector('.play').setAttribute('aria-label','Odtwórz: '+d.title);const i=c.querySelector('img');}}catch(e){}
+});
+let playing;
+document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{
+  if(playing){playing[0].replaceWith(playing[1])}
+  const f=document.createElement('iframe');f.className=b.classList.contains('tt')?'tt':'';
+  f.allow='autoplay; encrypted-media; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.title=b.getAttribute('aria-label');
+  f.src=b.dataset.src+(b.dataset.src.includes('?')?'&':'?')+'autoplay=1&playsinline=1';
+  b.replaceWith(f);playing=[f,b];
+});
+document.querySelectorAll('img.logo').forEach(i=>i.src=getComputedStyle(document.documentElement).getPropertyValue('--logo').trim().slice(5,-2));
+if(db)refresh();
+</script>
+</body>
+</html>
