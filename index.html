@@ -1,875 +1,320 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DJ CREJZOL – Oficjalna strona</title>
-<meta name="description" content="Oficjalna strona DJ CREJZOL. Muzyka, galeria, YouTube, TikTok.">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#090910">
+<title>DJ CREJZOL — Official</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root {
-  --bg: #05040a;
-  --panel: #0f0d16;
-  --panel2: #161322;
-  --ink: #f5f2ea;
-  --muted: #9b96a8;
-  --gold: #e8b75a;
-  --gold2: #f0d080;
-  --violet: #8b5cff;
-  --neon: #a78bfa;
-  --line: rgba(255,255,255,0.07);
-  --glow: 0 0 30px rgba(139,92,255,0.25);
+:root{
+ --bg:#090910;--panel:#151522;--gold:#f3c969;
+ --purple:#a17aff;--text:#fff;--muted:#aaa6b8;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: 'Manrope', sans-serif;
-  line-height: 1.65;
-  overflow-x: hidden;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Manrope,sans-serif}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+.container{width:min(1100px,90%);margin:auto}
+nav{position:sticky;top:0;z-index:10;background:#090910ed;border-bottom:1px solid #ffffff15;backdrop-filter:blur(15px)}
+.nav{height:75px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:800 24px Syne}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:24px}
+.links a{font-size:13px;color:var(--muted)}
+.links a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:0;color:white;font-size:26px}
+.hero{min-height:570px;display:flex;align-items:center;background:radial-gradient(ellipse at 75% 40%,#7445aa40,transparent 45%)}
+.hero h1{font:800 clamp(55px,10vw,110px)/.95 Syne;letter-spacing:-6px;margin:20px 0}
+.hero h1 span{display:block;color:var(--gold)}
+.hero p{max-width:570px;color:var(--muted);line-height:1.9}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:800}
+.btn{display:inline-block;padding:14px 22px;border-radius:8px;font-size:13px;font-weight:800;border:0;cursor:pointer}
+.primary{background:var(--gold);color:#17120a}
+.outline{border:1px solid #ffffff35;color:white}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+section{padding:85px 0}
+.heading{margin-bottom:35px}
+.heading small{color:var(--gold);letter-spacing:3px}
+.heading h2{font:800 clamp(34px,6vw,54px) Syne;margin-top:12px}
+.heading p{color:var(--muted);margin-top:10px;line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.stat,.card{background:var(--panel);border:1px solid #ffffff13;border-radius:15px;padding:25px}
+.stat strong{display:block;color:var(--gold);font:800 38px Syne;margin:12px 0}
+.stat span{font-size:12px;color:var(--muted)}
+.stat a{color:var(--purple);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card h3{margin:12px 0}
+.card p{color:var(--muted);font-size:13px;line-height:1.8}
+.card a{display:inline-block;color:var(--gold);font-size:12px;font-weight:800;margin-top:15px}
+.contact{text-align:center;background:radial-gradient(ellipse at center,#7145a52b,transparent 65%)}
+.contact p{color:var(--muted);margin:18px auto 25px;max-width:500px;line-height:1.8}
+footer{padding:30px 0;border-top:1px solid #ffffff15;color:var(--muted);font-size:12px}
+.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.admin-open{position:fixed;right:20px;bottom:20px;z-index:20;background:var(--gold);color:#111;border:0;border-radius:50px;padding:15px 20px;font-weight:800;cursor:pointer;box-shadow:0 5px 25px #0008}
+.admin{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:center;justify-content:center;padding:15px;overflow:auto}
+.admin.show{display:flex}
+.admin-box{width:min(600px,100%);background:#151522;border:1px solid #ffffff25;border-radius:18px;padding:25px;max-height:90vh;overflow:auto}
+.admin-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.admin-head h2{font:800 24px Syne}
+.close{background:none;color:white;border:0;font-size:25px;cursor:pointer}
+.field{margin:15px 0}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
+.field input,.field textarea{width:100%;padding:13px;background:#090910;border:1px solid #ffffff25;border-radius:8px;color:white;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.field textarea{min-height:85px;resize:vertical}
+.save{width:100%;margin-top:12px}
+.danger{background:#46202a;color:#fff}
+.notice{color:#8ce5a2;font-size:12px;margin-top:12px;min-height:18px}
+.login-note{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:12px}
+@media(max-width:700px){
+ .links{display:none;position:absolute;top:75px;left:0;right:0;padding:22px;background:#11111c;flex-direction:column}
+ .links.open{display:flex}
+ .menu{display:block}
+ .grid,.stats{grid-template-columns:1fr}
+ .hero h1{letter-spacing:-3px}
 }
-
-h1,h2,h3 { font-family: 'Syne', sans-serif; line-height: 1.1; }
-a { color: inherit; text-decoration: none; }
-img { max-width: 100%; display: block; }
-
-/* NAV */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 14px 26px;
-  background: rgba(5,4,10,0.88);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--line);
-}
-.logo { font-family: 'Syne'; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; }
-.logo span { color: var(--gold); text-shadow: 0 0 18px rgba(232,183,90,0.4); }
-#menu { display: flex; gap: 26px; }
-#menu a { color: var(--muted); font-weight: 600; font-size: 0.92rem; transition: 0.2s; }
-#menu a:hover { color: var(--gold); }
-#burger { display: none; background: none; border: none; color: var(--ink); font-size: 1.5rem; cursor: pointer; }
-
-/* HERO */
-#hero {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  align-items: center;
-  gap: 40px;
-  padding: 110px 36px 70px;
-  max-width: 1180px;
-  margin: 0 auto;
-  position: relative;
-}
-#hero h1 {
-  font-size: clamp(3.4rem, 8.5vw, 7.2rem);
-  letter-spacing: -0.04em;
-  margin-bottom: 18px;
-}
-#hero h1 span {
-  display: block;
-  background: linear-gradient(110deg, var(--gold), #fff4d0, var(--violet), var(--gold));
-  background-size: 300%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shine 7s linear infinite;
-  filter: drop-shadow(0 0 12px rgba(232,183,90,0.3));
-}
-@keyframes shine { to { background-position: 300%; } }
-#hero p { color: var(--muted); font-size: 1.12rem; max-width: 420px; margin-bottom: 28px; }
-.btn-row { display: flex; flex-wrap: wrap; gap: 11px; }
-
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 12px 24px; border-radius: 50px;
-  font-weight: 700; font-size: 0.93rem;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--ink);
-  cursor: pointer;
-  transition: all 0.25s;
-}
-.btn:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: var(--glow); }
-.btn.gold {
-  background: linear-gradient(135deg, var(--gold), var(--gold2));
-  color: #140f04;
-  border: none;
-  box-shadow: 0 0 20px rgba(232,183,90,0.35);
-}
-.btn.gold:hover { filter: brightness(1.08); }
-
-/* Disc */
-#disc {
-  width: min(360px, 76vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  margin: 0 auto;
-  background: repeating-radial-gradient(#030208 0 3px, #17141f 4px 6px);
-  box-shadow: 0 0 70px rgba(139,92,255,0.4), inset 0 0 40px rgba(0,0,0,0.6);
-  display: grid; place-items: center;
-  cursor: pointer;
-  border: 2px solid rgba(232,183,90,0.25);
-  transition: 0.3s;
-}
-#disc.spin { animation: spin 3.2s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-#avatar {
-  width: 74%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 3px solid var(--gold);
-  background: #1a1724 center/cover no-repeat;
-  box-shadow: 0 0 25px rgba(232,183,90,0.3);
-}
-
-/* SECTIONS */
-section { max-width: 1160px; margin: 0 auto; padding: 85px 26px; }
-section h2 {
-  font-size: clamp(2.1rem, 4.8vw, 3.4rem);
-  margin-bottom: 32px;
-  text-shadow: 0 0 30px rgba(139,92,255,0.2);
-}
-
-/* MUSIC */
-#search {
-  width: 100%; max-width: 360px;
-  padding: 12px 18px; border-radius: 50px;
-  border: 1px solid var(--line); background: var(--panel);
-  color: var(--ink); font: inherit; margin-bottom: 18px;
-}
-#tabs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 26px; }
-#tabs button {
-  padding: 8px 16px; border-radius: 40px;
-  border: 1px solid var(--line); background: var(--panel);
-  color: var(--muted); font-weight: 600; cursor: pointer; transition: 0.2s;
-}
-#tabs button.on, #tabs button:hover {
-  background: var(--ink); color: var(--bg); border-color: var(--ink);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 20px;
-}
-.card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 12px;
-  transition: all 0.3s;
-  opacity: 0;
-  transform: translateY(18px);
-  animation: cardIn 0.55s forwards;
-}
-.card:nth-child(1) { animation-delay: 0.05s; }
-.card:nth-child(2) { animation-delay: 0.1s; }
-.card:nth-child(3) { animation-delay: 0.15s; }
-.card:nth-child(4) { animation-delay: 0.2s; }
-.card:nth-child(5) { animation-delay: 0.25s; }
-.card:nth-child(6) { animation-delay: 0.3s; }
-.card:nth-child(7) { animation-delay: 0.35s; }
-.card:nth-child(8) { animation-delay: 0.4s; }
-@keyframes cardIn {
-  to { opacity: 1; transform: none; }
-}
-.card:hover {
-  border-color: rgba(232,183,90,0.5);
-  transform: translateY(-6px);
-  box-shadow: 0 14px 40px rgba(139,92,255,0.18);
-}
-.card h3 { font-size: 0.95rem; margin: 6px 4px 11px; font-weight: 700; }
-
-.play {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16/9;
-  border-radius: 13px;
-  overflow: hidden;
-  background: #000;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  transition: 0.3s;
-}
-.play.tt { aspect-ratio: 9/16; }
-.play img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
-.play:hover img { transform: scale(1.04); }
-.play span {
-  position: absolute; inset: 0; margin: auto;
-  width: 54px; height: 54px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold), var(--gold2));
-  color: #140f04;
-  display: grid; place-items: center;
-  font-size: 20px; font-weight: 800;
-  box-shadow: 0 0 20px rgba(232,183,90,0.5);
-  transition: 0.25s;
-}
-.play:hover span { transform: scale(1.08); }
-
-/* ABOUT */
-.two { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: start; }
-#bio { font-size: 1.06rem; color: var(--muted); white-space: pre-line; }
-#bio::first-letter {
-  float: left; font: 800 3.6rem/0.9 'Syne'; color: var(--gold);
-  padding: 4px 11px 0 0; text-shadow: 0 0 15px rgba(232,183,90,0.4);
-}
-.tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
-.tag {
-  padding: 7px 14px; border-radius: 40px;
-  background: var(--panel); border: 1px solid var(--line);
-  font-size: 0.88rem; font-weight: 600;
-}
-#about-img {
-  width: 100%; border-radius: 22px;
-  position: sticky; top: 90px;
-  box-shadow: 0 0 40px rgba(139,92,255,0.2);
-  border: 1px solid var(--line);
-}
-
-/* GALLERY */
-#gal { columns: 4 190px; column-gap: 13px; }
-.ph {
-  display: block; width: 100%; margin: 0 0 13px;
-  border-radius: 14px; overflow: hidden;
-  border: none; padding: 0; background: none; cursor: pointer;
-}
-.ph img { width: 100%; transition: 0.45s; }
-.ph:hover img { transform: scale(1.05); }
-
-/* PADS */
-.pads {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 13px; max-width: 500px;
-}
-.pads button {
-  aspect-ratio: 1; border-radius: 16px;
-  border: 1px solid var(--line); background: var(--panel);
-  color: var(--ink); font-weight: 700; font-size: 0.92rem;
-  cursor: pointer; transition: 0.15s;
-}
-.pads button:active {
-  background: var(--violet);
-  box-shadow: 0 0 25px rgba(139,92,255,0.5);
-  transform: scale(0.95);
-}
-
-/* STATS */
-.stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0; }
-.stat-box {
-  background: var(--panel); border: 1px solid var(--line);
-  border-radius: 15px; padding: 16px 22px; min-width: 140px;
-}
-.stat-box b {
-  display: block; font: 800 2.1rem 'Syne'; color: var(--gold);
-  margin-top: 3px; text-shadow: 0 0 15px rgba(232,183,90,0.3);
-}
-
-/* FOOTER */
-footer {
-  border-top: 1px solid var(--line);
-  text-align: center; padding: 36px 20px;
-  color: var(--muted); font-size: 0.93rem;
-}
-footer b { color: var(--ink); }
-
-/* DIALOG */
-dialog { border: none; background: none; padding: 0; max-width: 94vw; }
-dialog::backdrop { background: rgba(0,0,0,0.9); }
-dialog img { max-height: 82vh; max-width: 92vw; object-fit: contain; border-radius: 12px; }
-dialog button {
-  margin-top: 14px; padding: 9px 22px; border-radius: 40px;
-  border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer;
-}
-
-/* BAR + LOAD */
-#bar {
-  position: fixed; top: 0; left: 0; height: 3px; width: 100%;
-  transform-origin: left; transform: scaleX(0);
-  background: linear-gradient(90deg, var(--violet), var(--gold));
-  z-index: 200;
-}
-#load {
-  position: fixed; inset: 0; z-index: 300;
-  display: grid; place-items: center;
-  background: var(--bg);
-  font: 800 2.1rem 'Syne';
-  transition: 0.5s;
-}
-#load.done { opacity: 0; visibility: hidden; }
-
-/* PARTICLES */
-#fx { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
-
-/* ADMIN */
-#admin details {
-  background: var(--panel); border: 1px solid var(--line);
-  border-radius: 18px; padding: 22px;
-}
-#admin summary { cursor: pointer; color: var(--muted); font-weight: 600; margin-bottom: 14px; }
-#admin form { display: grid; gap: 11px; margin: 14px 0; }
-#admin input, #admin textarea, #admin select {
-  padding: 11px 15px; border-radius: 11px;
-  border: 1px solid var(--line); background: var(--bg);
-  color: var(--ink); font: inherit;
-}
-#admin button {
-  padding: 11px 18px; border-radius: 40px; border: none;
-  background: linear-gradient(135deg, var(--gold), var(--gold2));
-  color: #140f04; font-weight: 700; cursor: pointer;
-}
-#msg { color: var(--muted); margin-top: 10px; }
-
-/* RESPONSIVE */
-@media (max-width: 860px) {
-  #hero, .two { grid-template-columns: 1fr; }
-  #hero { padding-top: 100px; text-align: center; }
-  #hero p { margin-inline: auto; }
-  .btn-row { justify-content: center; }
-  #burger { display: block; }
-  #menu {
-    display: none; position: absolute; top: 100%; left: 0; right: 0;
-    background: var(--bg); padding: 14px 22px;
-    border-bottom: 1px solid var(--line);
-    flex-direction: column; gap: 12px;
-  }
-  #menu.open { display: flex; }
-  #gal { columns: 2 140px; }
-  .pads { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 480px) {
-  section { padding: 65px 16px; }
-  #gal { columns: 1; }
-}
-
-.rv { opacity: 0; transform: translateY(24px); transition: 0.7s; }
-.rv.in { opacity: 1; transform: none; }
 </style>
 </head>
-<body>
-<div id="load">DJ CREJZOL</div>
-<div id="bar"></div>
-<canvas id="fx"></canvas>
 
+<body>
 <nav>
-  <a href="#hero" class="logo">DJ <span>CREJZOL</span></a>
-  <button id="burger" aria-label="Menu">☰</button>
-  <div id="menu">
-    <a href="#muzyka">Muzyka</a>
-    <a href="#omnie">O mnie</a>
-    <a href="#galeria">Galeria</a>
-    <a href="#pady">Pady</a>
-    <a href="#youtube">YouTube</a>
-    <a href="#tiktok">TikTok</a>
-    <a href="#kontakt">Kontakt</a>
+ <div class="container nav">
+  <a href="#home" class="logo">DJ <span>CREJZOL</span></a>
+  <button class="menu" id="menu">☰</button>
+  <div class="links" id="links">
+   <a href="#home">START</a>
+   <a href="#about">O MNIE</a>
+   <a href="#numbers">STATYSTYKI</a>
+   <a href="#socials">SOCIAL MEDIA</a>
+   <a href="#contact">KONTAKT</a>
   </div>
+ </div>
 </nav>
 
-<section id="hero">
-  <div>
-    <h1>DJ<span>CREJZOL</span></h1>
-    <p>Witam serdecznie. Tu DJ Crejzol. Włącz utwór i posłuchaj.</p>
-    <div class="btn-row">
-      <a class="btn gold" href="#muzyka">Słuchaj muzyki</a>
-      <a class="btn" href="#kontakt">Social media</a>
-      <button class="btn" id="share">Udostępnij</button>
-    </div>
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="eyebrow">OFFICIAL WEBSITE</div>
+  <h1>DJ <span>CREJZOL</span></h1>
+  <p>Witaj na oficjalnej stronie DJ CREJZOL. Sprawdź moje profile, aktualności i najnowsze materiały.</p>
+  <div class="actions">
+   <a class="btn primary" href="#socials">MOJE SOCIAL MEDIA ↗</a>
+   <a class="btn outline" href="#numbers">STATYSTYKI</a>
   </div>
-  <div id="disc" title="Zakręć płytą">
-    <div id="avatar" role="img" aria-label="DJ Crejzol"></div>
-  </div>
+ </div>
 </section>
 
-<section id="muzyka">
-  <h2>Muzyka</h2>
-  <input id="search" type="search" placeholder="Szukaj utworu..." aria-label="Szukaj">
-  <div id="tabs">
-    <button class="on" data-f="">Wszystkie</button>
-    <button data-f="watch">Teledyski</button>
-    <button data-f="shorts">Shorts</button>
-    <button data-f="tiktok">TikTok</button>
+<section id="about">
+ <div class="container">
+  <div class="heading">
+   <small>POZNAJ MNIE</small>
+   <h2>O DJ CREJZOL</h2>
+   <p id="bioText">DJ CREJZOL — twórca internetowy i miłośnik muzyki. Obserwuj moje profile, aby być na bieżąco z nowymi materiałami.</p>
   </div>
-  <div id="songs" class="grid"></div>
-  <div id="stale" class="grid">
-    <div class="card" data-link="https://www.youtube.com/watch?v=Wpwtn7ESpu0">
-      <h3>DJ Crejzol – Życie jest za krótkie</h3>
-      <button class="play" data-src="https://www.youtube.com/embed/Wpwtn7ESpu0"><img src="https://i.ytimg.com/vi/Wpwtn7ESpu0/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
-    </div>
-    <div class="card" data-link="https://www.youtube.com/watch?v=jggTp2d7X1g">
-      <h3>DJ Crejzol – Blisko Tak</h3>
-      <button class="play" data-src="https://www.youtube.com/embed/jggTp2d7X1g"><img src="https://i.ytimg.com/vi/jggTp2d7X1g/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
-    </div>
-    <div class="card" data-link="https://www.youtube.com/watch?v=gpn3lYMlGU0">
-      <h3>DJ Crejzol – Królówka</h3>
-      <button class="play" data-src="https://www.youtube.com/embed/gpn3lYMlGU0"><img src="https://i.ytimg.com/vi/gpn3lYMlGU0/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
-    </div>
-    <div class="card" data-link="https://www.youtube.com/watch?v=C8PR2FXOjRs">
-      <h3>DJ Crejzol – Modlę się o Ciebie Dziewczyno</h3>
-      <button class="play" data-src="https://www.youtube.com/embed/C8PR2FXOjRs"><img src="https://i.ytimg.com/vi/C8PR2FXOjRs/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
-    </div>
-    <div class="card" data-link="https://www.youtube.com/watch?v=9zhFcVz6d-Q">
-      <h3>DJ Crejzol – Bliska</h3>
-      <button class="play" data-src="https://www.youtube.com/embed/9zhFcVz6d-Q"><img src="https://i.ytimg.com/vi/9zhFcVz6d-Q/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
-    </div>
-    <div class="card" data-link="https://www.youtube.com/watch?v=C4c-RLmI-iI">
-      <h3>DJ Crejzol – Serce boli</h3>
-      <button class="play" data-src="https://www.youtube.com/embed/C4c-RLmI-iI"><img src="https://i.ytimg.com/vi/C4c-RLmI-iI/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
-    </div>
-    <div class="card" data-link="https://www.youtube.com/shorts/dQmxsN4RR3s">
-      <h3>DJ Crejzol – zielone włoskie orzechy</h3>
-      <button class="play tt" data-src="https://www.youtube.com/embed/dQmxsN4RR3s"><img src="https://i.ytimg.com/vi/dQmxsN4RR3s/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
-    </div>
-    <div class="card" data-link="https://www.youtube.com/shorts/j4zGt_SLoTE">
-      <h3>DJ Crejzol – Ty piękna</h3>
-      <button class="play tt" data-src="https://www.youtube.com/embed/j4zGt_SLoTE"><img src="https://i.ytimg.com/vi/j4zGt_SLoTE/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
-    </div>
-    <div class="card" data-link="https://www.youtube.com/shorts/mZsK1KOVw98">
-      <h3>DJ Crejzol – dziękuję kochanie</h3>
-      <button class="play tt" data-src="https://www.youtube.com/embed/mZsK1KOVw98"><img src="https://i.ytimg.com/vi/mZsK1KOVw98/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
-    </div>
-    <div class="card" data-link="https://www.youtube.com/shorts/tjd-Xgq3z2M">
-      <h3>szalała szalała – dj crejzol</h3>
-      <button class="play tt" data-src="https://www.youtube.com/embed/tjd-Xgq3z2M"><img src="https://i.ytimg.com/vi/tjd-Xgq3z2M/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
-    </div>
-  </div>
+ </div>
 </section>
 
-<section id="omnie" class="two">
-  <div class="rv">
-    <h2>O mnie</h2>
-    <p id="bio">DJ Crejzol to sceniczny pseudonim Szczepana Muchy, twórcy cyfrowego z Królówki. Stąd pochodzi i tu mieszka, a nazwa rodzinnej miejscowości trafiła też do tytułu jednego z jego utworów – „Królówka”.
-
-W jego repertuarze ważne miejsce zajmują tytuły o uczuciach: „Ty piękna”, „Ty Kochanie”, „Dziękuję kochanie”, „Modlę się o Ciebie dziewczyno” czy „Serce boli”. Obok nich są „Życie jest za krótkie”, „Blisko tak”, „Bliska”, „Szalała szalała” i „Zielone włoskie orzechy”.
-
-Swoją muzykę publikuje na YouTube i TikToku. Wita słuchaczy po prostu: „Witam serdecznie, Dj Crejzol”.</p>
-    <div class="tags">
-      <span class="tag">📍 Królówka</span>
-      <span class="tag">🎧 Twórca cyfrowy</span>
-      <a class="btn gold" href="#muzyka">Posłuchaj</a>
-    </div>
+<section id="numbers">
+ <div class="container">
+  <div class="heading">
+   <small>MOJA SPOŁECZNOŚĆ</small>
+   <h2>STATYSTYKI</h2>
+   <p>Aktualne wartości wpisywane przez administratora.</p>
   </div>
-  <div class="rv">
-    <img id="about-img" alt="DJ Crejzol">
-  </div>
-</section>
-
-<section id="galeria">
-  <h2>Galeria</h2>
-  <div id="gal"></div>
-</section>
-
-<section id="pady">
-  <h2>Zagraj jak Crejzol</h2>
-  <p style="color:var(--muted);margin-bottom:22px">Stukaj w pady albo użyj klawiszy 1–4.</p>
-  <div class="pads">
-    <button>Stopa</button>
-    <button>Klask</button>
-    <button>Hi-hat</button>
-    <button>Syrena</button>
-  </div>
-</section>
-
-<section id="youtube">
-  <h2>YouTube</h2>
-  <a class="btn gold" href="https://www.youtube.com/@Crejzol31Crejzol?sub_confirmation=1" target="_blank" rel="noopener">Subskrybuj</a>
   <div class="stats">
-    <div class="stat-box">Subskrybenci<b id="subs">–</b></div>
-    <div class="stat-box">Wyświetlenia<b id="views">–</b></div>
-    <div class="stat-box">Filmy<b id="vids">–</b></div>
+   <div class="stat">
+    <span>SUBSKRYBENCI YOUTUBE</span>
+    <strong id="youtubeCount">0</strong>
+    <a href="https://www.youtube.com/@Crejzol31Crejzol" target="_blank" rel="noopener">ZOBACZ KANAŁ ↗</a>
+   </div>
+   <div class="stat">
+    <span>OBSERWUJĄCY TIKTOK</span>
+    <strong id="tiktokCount">0</strong>
+    <a href="https://www.tiktok.com/@crejzol33l" target="_blank" rel="noopener">ZOBACZ PROFIL ↗</a>
+   </div>
   </div>
-  <p id="ytmsg" style="color:var(--muted)">Pobieram dane…</p>
+ </div>
 </section>
 
-<section id="tiktok">
-  <h2>TikTok</h2>
-  <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px">
-    <img id="tt-avatar" alt="DJ Crejzol" style="width:72px;height:72px;border-radius:50%;border:2px solid var(--gold);object-fit:cover">
-    <div>
-      <b style="font-size:1.15rem">@crejzol33l</b>
-      <p id="since" style="color:var(--muted);font-size:0.9rem"></p>
-    </div>
+<section id="socials">
+ <div class="container">
+  <div class="heading">
+   <small>ZNAJDŹ MNIE W SIECI</small>
+   <h2>MOJE SOCIAL MEDIA</h2>
   </div>
-  <div id="ttbox" hidden>
-    <div class="stats">
-      <div class="stat-box">Obserwujący<b id="ttf">–</b></div>
-      <div class="stat-box">Polubienia<b id="ttl">–</b></div>
-    </div>
+  <div class="grid">
+   <div class="card">
+    <h3>▶ YouTube</h3>
+    <p>Oficjalny kanał DJ CREJZOL.</p>
+    <a href="https://www.youtube.com/@Crejzol31Crejzol" target="_blank" rel="noopener">SUBSKRYBUJ ↗</a>
+   </div>
+   <div class="card">
+    <h3>♪ TikTok</h3>
+    <p>Oficjalny profil DJ CREJZOL.</p>
+    <a href="https://www.tiktok.com/@crejzol33l" target="_blank" rel="noopener">OBSERWUJ ↗</a>
+   </div>
   </div>
-  <a class="btn gold" href="https://www.tiktok.com/@crejzol33l" target="_blank" rel="noopener">Obserwuj</a>
+ </div>
 </section>
 
-<section id="kontakt">
-  <h2>Kontakt i social media</h2>
-  <p style="color:var(--muted)">Znajdź DJ Crejzola.</p>
-  <div id="social" class="btn-row" style="margin-top:18px"></div>
-  <p style="margin-top:28px;color:var(--muted);font-size:0.9rem">
-    Strona stworzona przez <a href="https://www.tiktok.com/@pr0bl3m29" target="_blank" rel="noopener" style="color:var(--gold)">@pr0bl3m29</a>
-  </p>
+<section class="contact" id="contact">
+ <div class="container">
+  <div class="eyebrow">DJ CREJZOL</div>
+  <h2 style="font:800 clamp(38px,7vw,65px) Syne;margin-top:15px">DO ZOBACZENIA!</h2>
+  <p>Sprawdź moje profile i bądź na bieżąco z nowymi publikacjami.</p>
+  <a class="btn primary" href="#socials">OBSERWUJ MNIE ↗</a>
+ </div>
 </section>
-
-<section id="admin">
-  <details>
-    <summary>Logowanie / Panel admina</summary>
-    <form id="login">
-      <input name="email" type="email" placeholder="E-mail" required>
-      <input name="pass" type="password" placeholder="Hasło" required>
-      <button type="submit">Zaloguj się</button>
-    </form>
-    <form id="reg">
-      <b>Rejestracja</b>
-      <input name="email" type="email" placeholder="E-mail" required>
-      <input name="pass" type="password" placeholder="Hasło (min. 8)" minlength="8" required>
-      <button type="submit">Załóż konto</button>
-    </form>
-    <button id="out2" type="button" hidden>Wyloguj</button>
-    <div id="panel" hidden>
-      <form id="add">
-        <b>Dodaj utwór</b>
-        <input name="title" placeholder="Tytuł" required>
-        <input name="url" type="url" placeholder="Link YouTube / TikTok">
-        <label>lub MP3 <input name="file" type="file" accept=".mp3,audio/mpeg"></label>
-        <button type="submit">Dodaj</button>
-      </form>
-      <form id="photo">
-        <b>Zdjęcie profilowe</b>
-        <input name="file" type="file" accept="image/*" required>
-        <button type="submit">Zapisz</button>
-      </form>
-      <form id="tresc">
-        <b>Treści + efekt sezonowy</b>
-        <label>Biografia<br><textarea name="bio" rows="5" style="width:100%"></textarea></label>
-        <input name="since" placeholder="Na TikToku od...">
-        <input name="Instagram" type="url" placeholder="Instagram">
-        <input name="Spotify" type="url" placeholder="Spotify">
-        <input name="Facebook" type="url" placeholder="Facebook">
-        <input name="E-mail" type="email" placeholder="E-mail">
-        <input name="followers" type="number" min="0" placeholder="TikTok obserwujący">
-        <input name="likes" type="number" min="0" placeholder="TikTok polubienia">
-        <label>Efekt sezonowy dla wszystkich
-          <select name="season">
-            <option value="none">Brak</option>
-            <option value="snow">Zima – śnieżynki</option>
-            <option value="flowers">Wiosna – kwiatki</option>
-            <option value="sand">Lato – piasek</option>
-          </select>
-        </label>
-        <button type="submit">Zapisz</button>
-      </form>
-      <button id="logout">Wyloguj</button>
-    </div>
-    <p id="msg"></p>
-  </details>
-</section>
+</main>
 
 <footer>
-  <b>DJ CREJZOL</b><br>
-  © 2026 · <a href="#hero">Wróć na górę</a>
+ <div class="container footer">
+  <span>© <span id="year"></span> DJ CREJZOL</span>
+  <span>OFFICIAL WEBSITE</span>
+ </div>
 </footer>
 
-<dialog id="box"><img alt=""><br><button>Zamknij</button></dialog>
+<button class="admin-open" id="adminOpen">⚙ PANEL ADMINA</button>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<div class="admin" id="admin">
+ <div class="admin-box">
+  <div class="admin-head">
+   <h2>⚙ PANEL ADMINA</h2>
+   <button class="close" id="closeAdmin">×</button>
+  </div>
+
+  <div id="loginArea">
+   <p class="login-note">Zaloguj się do panelu administratora.</p>
+   <div class="field">
+    <label>HASŁO ADMINISTRATORA</label>
+    <input id="adminPassword" type="password" placeholder="Wpisz hasło">
+   </div>
+   <button class="btn primary save" id="loginBtn">ZALOGUJ</button>
+   <div class="notice" id="loginMessage"></div>
+  </div>
+
+  <div id="settingsArea" hidden>
+   <div class="field">
+    <label>LICZBA SUBSKRYBENTÓW YOUTUBE</label>
+    <input id="editYoutube" type="number" min="0" placeholder="Np. 1500">
+   </div>
+   <div class="field">
+    <label>LICZBA OBSERWUJĄCYCH TIKTOK</label>
+    <input id="editTiktok" type="number" min="0" placeholder="Np. 2500">
+   </div>
+   <div class="field">
+    <label>OPIS BIOGRAFII</label>
+    <textarea id="editBio"></textarea>
+   </div>
+   <button class="btn primary save" id="saveBtn">ZAPISZ ZMIANY</button>
+   <button class="btn outline save" id="logoutBtn">WYLOGUJ</button>
+   <div class="notice" id="saveMessage"></div>
+  </div>
+ </div>
+</div>
+
 <script>
-const URL_SB = 'https://xkzajuxcdwtbzashmjtv.supabase.co';
-const KEY = 'sb_publishable_lPpF4TM09pSpvd7oalo7Yw_P4ERPAEI';
-const $ = s => document.querySelector(s);
-const say = t => $('#msg').textContent = t;
-const db = window.supabase ? supabase.createClient(URL_SB, KEY) : null;
-let admin = false;
-
-const LINKI = {
-  YouTube: 'https://www.youtube.com/@Crejzol31Crejzol',
-  TikTok: 'https://www.tiktok.com/@crejzol33l',
-  Instagram: 'https://www.instagram.com/crejzol31/',
-  Spotify: '',
-  Facebook: 'https://www.facebook.com/szczepan.mucha.7/',
-  'E-mail': ''
+const DEFAULTS = {
+ youtube: 0,
+ tiktok: 0,
+ bio: "DJ CREJZOL — twórca internetowy i miłośnik muzyki. Obserwuj moje profile, aby być na bieżąco z nowymi materiałami."
 };
 
-/* Główne zdjęcie – to, które wysłałeś.
-   Na razie używamy placeholder. 
-   Po wrzuceniu zdjęcia do Supabase Storage podmień poniższy URL. */
-const MAIN_PHOTO = ''; // ← tutaj wklej publiczny URL zdjęcia z Supabase Storage
+// ZMIEŃ TO HASŁO PRZED UŻYCIEM PANELU.
+// To jest demonstracyjne zabezpieczenie lokalne, a nie bezpieczne logowanie online.
+const ADMIN_PASSWORD = "Crejzol2026!";
 
-function setMainPhoto(url) {
-  if (!url) return;
-  $('#avatar').style.backgroundImage = `url("${url}")`;
-  $('#about-img').src = url;
-  $('#tt-avatar').src = url;
+const $ = id => document.getElementById(id);
+
+function loadData(){
+ try{
+  return {...DEFAULTS,...JSON.parse(localStorage.getItem("crejzolSiteData") || "{}")};
+ }catch{
+  return {...DEFAULTS};
+ }
 }
 
-function linki() {
-  const box = $('#social');
-  box.innerHTML = '';
-  const icons = {YouTube:'▶',TikTok:'♪',Instagram:'◎',Spotify:'≋',Facebook:'f','E-mail':'✉'};
-  for (const [n,u] of Object.entries(LINKI)) {
-    const el = document.createElement(u ? 'a' : 'span');
-    el.className = 'btn';
-    el.textContent = (icons[n]||'') + ' ' + n + (u ? '' : ' – wkrótce');
-    if (u) { el.href = n==='E-mail' ? 'mailto:'+u : u; el.target='_blank'; el.rel='noopener'; }
-    else el.style.opacity = 0.45;
-    box.append(el);
-  }
-}
-linki();
-
-/* PLAY */
-let playing = null;
-document.querySelectorAll('.play').forEach(btn => {
-  btn.onclick = () => {
-    if (playing) playing[0].replaceWith(playing[1]);
-    const f = document.createElement('iframe');
-    f.className = btn.classList.contains('tt') ? 'tt' : '';
-    f.allow = 'autoplay; encrypted-media; fullscreen ';
-    f.src = btn.dataset.src + '?autoplay=1&rel=0';
-    f.allowFullscreen = true;
-    f.loading = 'lazy';
-    f.title = 'Odtwarzacz DJ Crejzol';
-
-    f.style.width = '100%';
-    f.style.height = '100%';
-    f.style.aspectRatio = btn.classList.contains('tt') ? '9/16' : '16/9';
-    f.style.border = '0';
-
-    const old = btn.cloneNode(true);
-    btn.replaceWith(f);
-    playing = [f, old];
-  };
-});
-
-// EKRAN POWITALNY – 2 SEKUNDY
-window.addEventListener('load', () => {
-  const loader = $('#load');
-
-  setTimeout(() => {
-    loader.classList.add('done');
-
-    setTimeout(() => loader.remove(), 600);
-  }, 2000);
-});
-
-// MENU MOBILNE
-$('#burger').addEventListener('click', () => {
-  $('#menu').classList.toggle('open');
-});
-
-$('#menu').querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    $('#menu').classList.remove('open');
-  });
-});
-
-// OBRACANIE PŁYTY
-$('#disc').addEventListener('click', () => {
-  $('#disc').classList.toggle('spin');
-});
-
-// UDOSTĘPNIANIE
-$('#share').addEventListener('click', async () => {
-  try {
-    if (navigator.share) {
-      await navigator.share({
-        title: 'DJ CREJZOL',
-        text: 'Sprawdź oficjalną stronę DJ Crejzol!',
-        url: location.href
-      });
-    } else {
-      await navigator.clipboard.writeText(location.href);
-      alert('Link skopiowany!');
-    }
-  } catch (e) {}
-});
-
-// PASEK PRZEWIJANIA
-window.addEventListener('scroll', () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  $('#bar').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-});
-
-// ANIMACJE SEKCJI
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('in');
-      observer.unobserve(entry.target);
-    }
-  });
-});
-
-document.querySelectorAll('.rv').forEach(el => observer.observe(el));
-
-// ZDJĘCIE GŁÓWNE
-setMainPhoto(MAIN_PHOTO);
-
-// DANE SUPABASE
-async function loadSongs() {
-  if (!db) return;
-
-  try {
-    const { data, error } = await db
-      .from('songs')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    if (error) throw error;
-
-    const box = $('#songs');
-    box.innerHTML = '';
-
-    (data || []).forEach(song => {
-      const card = document.createElement('div');
-      card.className = 'card';
-
-      const title = document.createElement('h3');
-      title.textContent = song.title;
-
-      const link = document.createElement('a');
-      link.className = 'btn';
-      link.href = song.url || song.file_url || '#';
-      link.textContent = 'Otwórz utwór';
-      link.target = '_blank';
-      link.rel = 'noopener';
-
-      card.append(title, link);
-      box.append(card);
-    });
-  } catch (error) {
-    console.error(error);
-  }
+function render(){
+ const data = loadData();
+ $("youtubeCount").textContent = Number(data.youtube).toLocaleString("pl-PL");
+ $("tiktokCount").textContent = Number(data.tiktok).toLocaleString("pl-PL");
+ $("bioText").textContent = data.bio;
 }
 
-async function loadSettings() {
-  if (!db) return;
-
-  try {
-    const { data } = await db
-      .from('settings')
-      .select('*')
-      .limit(1)
-      .maybeSingle();
-
-    if (!data) return;
-
-    if (data.bio) $('#bio').textContent = data.bio;
-    if (data.photo_url) setMainPhoto(data.photo_url);
-    if (data.since) $('#since').textContent = data.since;
-    if (data.followers != null) {
-      $('#ttbox').hidden = false;
-      $('#ttf').textContent = Number(data.followers).toLocaleString('pl-PL');
-    }
-    if (data.likes != null) {
-      $('#ttbox').hidden = false;
-      $('#ttl').textContent = Number(data.likes).toLocaleString('pl-PL');
-    }
-  } catch (error) {
-    console.error(error);
-  }
+function openAdmin(){
+ $("admin").classList.add("show");
 }
 
-loadSongs();
-loadSettings();
-
-// WYSZUKIWARKA
-$('#search').addEventListener('input', () => {
-  const q = $('#search').value.toLowerCase();
-
-  document.querySelectorAll('#stale .card, #songs .card').forEach(card => {
-    card.style.display = card.textContent.toLowerCase().includes(q)
-      ? ''
-      : 'none';
-  });
-});
-
-// FILTRY
-$('#tabs').querySelectorAll('button').forEach(tab => {
-  tab.addEventListener('click', () => {
-    $('#tabs').querySelectorAll('button').forEach(b => b.classList.remove('on'));
-    tab.classList.add('on');
-
-    const filter = tab.dataset.f;
-
-    document.querySelectorAll('#stale .card, #songs .card').forEach(card => {
-      const isShort = card.querySelector('.tt');
-      card.style.display =
-        !filter ||
-        (filter === 'shorts' && isShort) ||
-        (filter === 'watch' && !isShort) ||
-        (filter === 'tiktok' && card.dataset.type === 'tiktok')
-          ? ''
-          : 'none';
-    });
-  });
-});
-
-// LOGOWANIE
-$('#login').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!db) return say('Brak połączenia z bazą danych.');
-
-  const form = new FormData(e.target);
-
-  const { error } = await db.auth.signInWithPassword({
-    email: form.get('email'),
-    password: form.get('pass')
-  });
-
-  if (error) return say(error.message);
-
-  admin = true;
-  $('#panel').hidden = false;
-  $('#login').hidden = true;
-  $('#reg').hidden = true;
-  $('#out2').hidden = false;
-  say('Zalogowano.');
-});
-
-// REJESTRACJA
-$('#reg').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!db) return say('Brak połączenia z bazą danych.');
-
-  const form = new FormData(e.target);
-
-  const { error } = await db.auth.signUp({
-    email: form.get('email'),
-    password: form.get('pass')
-  });
-
-  say(error ? error.message : 'Konto utworzone. Sprawdź pocztę.');
-});
-
-// WYLOGOWANIE
-async function logout() {
-  if (db) await db.auth.signOut();
-
-  admin = false;
-  $('#panel').hidden = true;
-  $('#login').hidden = false;
-  $('#reg').hidden = false;
-  $('#out2').hidden = true;
-  say('Wylogowano.');
+function closeAdmin(){
+ $("admin").classList.remove("show");
 }
 
-$('#logout').addEventListener('click', logout);
-$('#out2').addEventListener('click', logout);
+$("adminOpen").addEventListener("click",openAdmin);
+$("closeAdmin").addEventListener("click",closeAdmin);
+$("admin").addEventListener("click",e=>{
+ if(e.target === $("admin")) closeAdmin();
+});
 
-// OBSŁUGA SESJI
-if (db) {
-  db.auth.getSession().then(({ data }) => {
-    if (data.session) {
-      $('#panel').hidden = false;
-      $('#login').hidden = true;
-      $('#reg').hidden = true;
-      $('#out2').hidden = false;
-    }
-  });
-}
+$("loginBtn").addEventListener("click",()=>{
+ if($("adminPassword").value === ADMIN_PASSWORD){
+  $("loginArea").hidden = true;
+  $("settingsArea").hidden = false;
+  const data = loadData();
+  $("editYoutube").value = data.youtube;
+  $("editTiktok").value = data.tiktok;
+  $("editBio").value = data.bio;
+  $("loginMessage").textContent = "";
+ }else{
+  $("loginMessage").textContent = "Nieprawidłowe hasło.";
+ }
+});
 
-// KONIEC STRONY
+$("adminPassword").addEventListener("keydown",e=>{
+ if(e.key === "Enter") $("loginBtn").click();
+});
+
+$("saveBtn").addEventListener("click",()=>{
+ const youtube = Number($("editYoutube").value);
+ const tiktok = Number($("editTiktok").value);
+
+ if(!Number.isSafeInteger(youtube) || youtube < 0 ||
+    !Number.isSafeInteger(tiktok) || tiktok < 0){
+  $("saveMessage").textContent = "Wpisz prawidłowe liczby nieujemne.";
+  return;
+ }
+
+ const data = {
+  youtube,
+  tiktok,
+  bio: $("editBio").value.trim()
+ };
+
+ localStorage.setItem("crejzolSiteData",JSON.stringify(data));
+ render();
+ $("saveMessage").textContent = "Zmiany zapisane!";
+});
+
+$("logoutBtn").addEventListener("click",()=>{
+ $("settingsArea").hidden = true;
+ $("loginArea").hidden = false;
+ $("adminPassword").value = "";
+ $("saveMessage").textContent = "";
+});
+
+$("menu").addEventListener("click",()=>{
+ $("links").classList.toggle("open");
+});
+
+$("links").querySelectorAll("a").forEach(a=>{
+ a.addEventListener("click",()=>$("links").classList.remove("open"));
+});
+
+$("year").textContent = new Date().getFullYear();
+render();
 </script>
 </body>
 </html>
