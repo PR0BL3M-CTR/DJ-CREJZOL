@@ -4,26 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DJ CREJZOL – Oficjalna strona</title>
-<meta name="description" content="Oficjalna strona DJ CREJZOL. Muzyka, galeria, YouTube, TikTok i kontakt.">
-<meta property="og:title" content="DJ CREJZOL">
-<meta property="og:description" content="Muzyka, galeria i kontakt.">
-<meta property="og:type" content="website">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="description" content="Oficjalna strona DJ CREJZOL. Muzyka, galeria, YouTube, TikTok.">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
 :root {
-  --bg: #07060b;
-  --panel: #12101a;
-  --panel2: #1a1724;
+  --bg: #05040a;
+  --panel: #0f0d16;
+  --panel2: #161322;
   --ink: #f5f2ea;
   --muted: #9b96a8;
   --gold: #e8b75a;
-  --gold-dark: #c9963a;
-  --violet: #7c4dff;
-  --line: rgba(255,255,255,0.08);
-  --radius: 20px;
+  --gold2: #f0d080;
+  --violet: #8b5cff;
+  --neon: #a78bfa;
+  --line: rgba(255,255,255,0.07);
+  --glow: 0 0 30px rgba(139,92,255,0.25);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,482 +27,333 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: 'Manrope', sans-serif;
-  font-size: 16px;
   line-height: 1.65;
   overflow-x: hidden;
 }
 
-h1, h2, h3 { font-family: 'Syne', sans-serif; line-height: 1.1; }
+h1,h2,h3 { font-family: 'Syne', sans-serif; line-height: 1.1; }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 
-/* ========== NAV ========== */
+/* NAV */
 nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 28px;
-  background: rgba(7,6,11,0.85);
-  backdrop-filter: blur(16px);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 26px;
+  background: rgba(5,4,10,0.88);
+  backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
 }
-nav .logo {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
-}
-nav .logo span { color: var(--gold); }
-#menu { display: flex; gap: 28px; }
-#menu a {
-  color: var(--muted);
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: color 0.2s;
-}
+.logo { font-family: 'Syne'; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; }
+.logo span { color: var(--gold); text-shadow: 0 0 18px rgba(232,183,90,0.4); }
+#menu { display: flex; gap: 26px; }
+#menu a { color: var(--muted); font-weight: 600; font-size: 0.92rem; transition: 0.2s; }
 #menu a:hover { color: var(--gold); }
-#burger {
-  display: none;
-  background: none;
-  border: none;
-  color: var(--ink);
-  font-size: 1.6rem;
-  cursor: pointer;
-}
+#burger { display: none; background: none; border: none; color: var(--ink); font-size: 1.5rem; cursor: pointer; }
 
-/* ========== HERO ========== */
+/* HERO */
 #hero {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   align-items: center;
   gap: 40px;
-  padding: 120px 40px 80px;
-  max-width: 1200px;
+  padding: 110px 36px 70px;
+  max-width: 1180px;
   margin: 0 auto;
   position: relative;
 }
 #hero h1 {
-  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  font-size: clamp(3.4rem, 8.5vw, 7.2rem);
   letter-spacing: -0.04em;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 #hero h1 span {
   display: block;
-  background: linear-gradient(110deg, var(--gold), #fff3d1, var(--violet), var(--gold));
+  background: linear-gradient(110deg, var(--gold), #fff4d0, var(--violet), var(--gold));
   background-size: 300%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shine 8s linear infinite;
+  animation: shine 7s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(232,183,90,0.3));
 }
 @keyframes shine { to { background-position: 300%; } }
-
-#hero p {
-  color: var(--muted);
-  font-size: 1.15rem;
-  max-width: 440px;
-  margin-bottom: 32px;
-}
-.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+#hero p { color: var(--muted); font-size: 1.12rem; max-width: 420px; margin-bottom: 28px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 11px; }
 
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 13px 26px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 0.95rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 24px; border-radius: 50px;
+  font-weight: 700; font-size: 0.93rem;
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--ink);
   cursor: pointer;
   transition: all 0.25s;
 }
-.btn:hover {
-  border-color: var(--gold);
-  transform: translateY(-2px);
-}
+.btn:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: var(--glow); }
 .btn.gold {
-  background: var(--gold);
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
   color: #140f04;
-  border-color: var(--gold);
+  border: none;
+  box-shadow: 0 0 20px rgba(232,183,90,0.35);
 }
-.btn.gold:hover { background: var(--gold-dark); }
+.btn.gold:hover { filter: brightness(1.08); }
 
 /* Disc */
 #disc {
-  width: min(380px, 78vw);
+  width: min(360px, 76vw);
   aspect-ratio: 1;
   border-radius: 50%;
   margin: 0 auto;
-  background: repeating-radial-gradient(#050408 0 3px, #1b1826 4px 6px);
-  box-shadow: 0 0 80px rgba(124,77,255,0.35);
-  display: grid;
-  place-items: center;
+  background: repeating-radial-gradient(#030208 0 3px, #17141f 4px 6px);
+  box-shadow: 0 0 70px rgba(139,92,255,0.4), inset 0 0 40px rgba(0,0,0,0.6);
+  display: grid; place-items: center;
   cursor: pointer;
-  transition: transform 0.3s;
+  border: 2px solid rgba(232,183,90,0.25);
+  transition: 0.3s;
 }
-#disc.spin { animation: spin 3.5s linear infinite; }
+#disc.spin { animation: spin 3.2s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 #avatar {
   width: 74%;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 4px solid var(--gold);
-  background: #1a1724 center/cover;
-  background-image: var(--logo);
+  border: 3px solid var(--gold);
+  background: #1a1724 center/cover no-repeat;
+  box-shadow: 0 0 25px rgba(232,183,90,0.3);
 }
 
-/* ========== SECTIONS ========== */
-section {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 90px 28px;
-}
+/* SECTIONS */
+section { max-width: 1160px; margin: 0 auto; padding: 85px 26px; }
 section h2 {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  margin-bottom: 36px;
+  font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+  margin-bottom: 32px;
+  text-shadow: 0 0 30px rgba(139,92,255,0.2);
 }
 
-/* ========== MUSIC ========== */
+/* MUSIC */
 #search {
-  width: 100%;
-  max-width: 380px;
-  padding: 13px 20px;
-  border-radius: 50px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--ink);
-  font: inherit;
-  margin-bottom: 20px;
+  width: 100%; max-width: 360px;
+  padding: 12px 18px; border-radius: 50px;
+  border: 1px solid var(--line); background: var(--panel);
+  color: var(--ink); font: inherit; margin-bottom: 18px;
 }
-#tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 28px;
-}
+#tabs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 26px; }
 #tabs button {
-  padding: 9px 18px;
-  border-radius: 40px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--muted);
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
+  padding: 8px 16px; border-radius: 40px;
+  border: 1px solid var(--line); background: var(--panel);
+  color: var(--muted); font-weight: 600; cursor: pointer; transition: 0.2s;
 }
 #tabs button.on, #tabs button:hover {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: var(--ink); color: var(--bg); border-color: var(--ink);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
 }
 .card {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 14px;
+  border-radius: 18px;
+  padding: 12px;
   transition: all 0.3s;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: cardIn 0.55s forwards;
+}
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.2s; }
+.card:nth-child(5) { animation-delay: 0.25s; }
+.card:nth-child(6) { animation-delay: 0.3s; }
+.card:nth-child(7) { animation-delay: 0.35s; }
+.card:nth-child(8) { animation-delay: 0.4s; }
+@keyframes cardIn {
+  to { opacity: 1; transform: none; }
 }
 .card:hover {
-  border-color: var(--gold);
-  transform: translateY(-5px);
-  box-shadow: 0 16px 40px rgba(124,77,255,0.15);
+  border-color: rgba(232,183,90,0.5);
+  transform: translateY(-6px);
+  box-shadow: 0 14px 40px rgba(139,92,255,0.18);
 }
-.card h3 {
-  font-size: 0.98rem;
-  margin: 6px 4px 12px;
-  font-weight: 700;
-}
+.card h3 { font-size: 0.95rem; margin: 6px 4px 11px; font-weight: 700; }
+
 .play {
   position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 16/9;
-  border-radius: 14px;
+  border-radius: 13px;
   overflow: hidden;
   background: #000;
   border: none;
   cursor: pointer;
   padding: 0;
+  transition: 0.3s;
 }
 .play.tt { aspect-ratio: 9/16; }
-.play img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.play img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
+.play:hover img { transform: scale(1.04); }
 .play span {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: var(--gold);
+  position: absolute; inset: 0; margin: auto;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
   color: #140f04;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  font-weight: 800;
+  display: grid; place-items: center;
+  font-size: 20px; font-weight: 800;
+  box-shadow: 0 0 20px rgba(232,183,90,0.5);
+  transition: 0.25s;
 }
+.play:hover span { transform: scale(1.08); }
 
-/* ========== ABOUT ========== */
-.two {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 48px;
-  align-items: start;
-}
-#bio {
-  font-size: 1.08rem;
-  color: var(--muted);
-  white-space: pre-line;
-}
+/* ABOUT */
+.two { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: start; }
+#bio { font-size: 1.06rem; color: var(--muted); white-space: pre-line; }
 #bio::first-letter {
-  float: left;
-  font: 800 3.8rem/0.9 'Syne', sans-serif;
-  color: var(--gold);
-  padding: 4px 12px 0 0;
+  float: left; font: 800 3.6rem/0.9 'Syne'; color: var(--gold);
+  padding: 4px 11px 0 0; text-shadow: 0 0 15px rgba(232,183,90,0.4);
 }
-.tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
 .tag {
-  padding: 8px 16px;
-  border-radius: 40px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  font-size: 0.9rem;
-  font-weight: 600;
+  padding: 7px 14px; border-radius: 40px;
+  background: var(--panel); border: 1px solid var(--line);
+  font-size: 0.88rem; font-weight: 600;
 }
 #about-img {
-  width: 100%;
-  border-radius: 24px;
-  position: sticky;
-  top: 90px;
+  width: 100%; border-radius: 22px;
+  position: sticky; top: 90px;
+  box-shadow: 0 0 40px rgba(139,92,255,0.2);
+  border: 1px solid var(--line);
 }
 
-/* ========== GALLERY ========== */
-#gal {
-  columns: 4 200px;
-  column-gap: 14px;
-}
+/* GALLERY */
+#gal { columns: 4 190px; column-gap: 13px; }
 .ph {
-  display: block;
-  width: 100%;
-  margin: 0 0 14px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: none;
-  padding: 0;
-  background: none;
-  cursor: pointer;
+  display: block; width: 100%; margin: 0 0 13px;
+  border-radius: 14px; overflow: hidden;
+  border: none; padding: 0; background: none; cursor: pointer;
 }
-.ph img {
-  width: 100%;
-  transition: transform 0.5s;
-}
-.ph:hover img { transform: scale(1.06); }
+.ph img { width: 100%; transition: 0.45s; }
+.ph:hover img { transform: scale(1.05); }
 
-/* ========== PADS ========== */
+/* PADS */
 .pads {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  max-width: 520px;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 13px; max-width: 500px;
 }
 .pads button {
-  aspect-ratio: 1;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: all 0.15s;
+  aspect-ratio: 1; border-radius: 16px;
+  border: 1px solid var(--line); background: var(--panel);
+  color: var(--ink); font-weight: 700; font-size: 0.92rem;
+  cursor: pointer; transition: 0.15s;
 }
 .pads button:active {
   background: var(--violet);
-  transform: scale(0.96);
+  box-shadow: 0 0 25px rgba(139,92,255,0.5);
+  transform: scale(0.95);
 }
 
-/* ========== YOUTUBE / TIKTOK ========== */
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin: 24px 0;
-}
+/* STATS */
+.stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0; }
 .stat-box {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 18px 24px;
-  min-width: 150px;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 15px; padding: 16px 22px; min-width: 140px;
 }
 .stat-box b {
-  display: block;
-  font: 800 2.2rem 'Syne', sans-serif;
-  color: var(--gold);
-  margin-top: 4px;
-}
-#ytmsg, #since { color: var(--muted); margin-top: 8px; }
-
-/* ========== CONTACT ========== */
-#social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 20px;
+  display: block; font: 800 2.1rem 'Syne'; color: var(--gold);
+  margin-top: 3px; text-shadow: 0 0 15px rgba(232,183,90,0.3);
 }
 
-/* ========== ADMIN ========== */
-#admin details {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 24px;
-}
-#admin summary {
-  cursor: pointer;
-  color: var(--muted);
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-#admin form {
-  display: grid;
-  gap: 12px;
-  margin: 16px 0;
-}
-#admin input, #admin textarea {
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
-  font: inherit;
-}
-#admin button {
-  padding: 12px 20px;
-  border-radius: 40px;
-  border: none;
-  background: var(--gold);
-  color: #140f04;
-  font-weight: 700;
-  cursor: pointer;
-}
-#msg { color: var(--muted); margin-top: 12px; }
-
-/* ========== FOOTER ========== */
+/* FOOTER */
 footer {
   border-top: 1px solid var(--line);
-  text-align: center;
-  padding: 40px 20px;
-  color: var(--muted);
-  font-size: 0.95rem;
+  text-align: center; padding: 36px 20px;
+  color: var(--muted); font-size: 0.93rem;
 }
 footer b { color: var(--ink); }
 
-/* ========== DIALOG ========== */
-dialog {
-  border: none;
-  background: none;
-  padding: 0;
-  max-width: 94vw;
-}
-dialog::backdrop { background: rgba(0,0,0,0.88); }
-dialog img {
-  max-height: 82vh;
-  max-width: 92vw;
-  object-fit: contain;
-  border-radius: 12px;
-}
+/* DIALOG */
+dialog { border: none; background: none; padding: 0; max-width: 94vw; }
+dialog::backdrop { background: rgba(0,0,0,0.9); }
+dialog img { max-height: 82vh; max-width: 92vw; object-fit: contain; border-radius: 12px; }
 dialog button {
-  margin-top: 16px;
-  padding: 10px 24px;
-  border-radius: 40px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--ink);
-  cursor: pointer;
+  margin-top: 14px; padding: 9px 22px; border-radius: 40px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer;
 }
 
-/* ========== PROGRESS BAR ========== */
+/* BAR + LOAD */
 #bar {
-  position: fixed;
-  top: 0; left: 0;
-  height: 3px;
-  width: 100%;
-  transform-origin: left;
-  transform: scaleX(0);
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+  transform-origin: left; transform: scaleX(0);
   background: linear-gradient(90deg, var(--violet), var(--gold));
   z-index: 200;
 }
-
-/* ========== LOADING ========== */
 #load {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  display: grid;
-  place-items: center;
+  position: fixed; inset: 0; z-index: 300;
+  display: grid; place-items: center;
   background: var(--bg);
-  font: 800 2.2rem 'Syne', sans-serif;
-  transition: opacity 0.5s, visibility 0.5s;
+  font: 800 2.1rem 'Syne';
+  transition: 0.5s;
 }
 #load.done { opacity: 0; visibility: hidden; }
 
-/* ========== RESPONSIVE ========== */
+/* PARTICLES */
+#fx { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+
+/* ADMIN */
+#admin details {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 18px; padding: 22px;
+}
+#admin summary { cursor: pointer; color: var(--muted); font-weight: 600; margin-bottom: 14px; }
+#admin form { display: grid; gap: 11px; margin: 14px 0; }
+#admin input, #admin textarea, #admin select {
+  padding: 11px 15px; border-radius: 11px;
+  border: 1px solid var(--line); background: var(--bg);
+  color: var(--ink); font: inherit;
+}
+#admin button {
+  padding: 11px 18px; border-radius: 40px; border: none;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #140f04; font-weight: 700; cursor: pointer;
+}
+#msg { color: var(--muted); margin-top: 10px; }
+
+/* RESPONSIVE */
 @media (max-width: 860px) {
   #hero, .two { grid-template-columns: 1fr; }
-  #hero { padding-top: 110px; text-align: center; }
-  #hero p { margin-left: auto; margin-right: auto; }
+  #hero { padding-top: 100px; text-align: center; }
+  #hero p { margin-inline: auto; }
   .btn-row { justify-content: center; }
   #burger { display: block; }
   #menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0; right: 0;
-    background: var(--bg);
-    padding: 16px 24px;
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--bg); padding: 14px 22px;
     border-bottom: 1px solid var(--line);
-    flex-direction: column;
-    gap: 14px;
+    flex-direction: column; gap: 12px;
   }
   #menu.open { display: flex; }
   #gal { columns: 2 140px; }
   .pads { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) {
-  section { padding: 70px 18px; }
+  section { padding: 65px 16px; }
   #gal { columns: 1; }
 }
 
-/* Reveal animation */
-.rv {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s, transform 0.7s;
-}
+.rv { opacity: 0; transform: translateY(24px); transition: 0.7s; }
 .rv.in { opacity: 1; transform: none; }
 </style>
 </head>
 <body>
-
 <div id="load">DJ CREJZOL</div>
 <div id="bar"></div>
+<canvas id="fx"></canvas>
 
 <nav>
   <a href="#hero" class="logo">DJ <span>CREJZOL</span></a>
@@ -523,7 +369,6 @@ dialog button {
   </div>
 </nav>
 
-<!-- HERO -->
 <section id="hero">
   <div>
     <h1>DJ<span>CREJZOL</span></h1>
@@ -539,7 +384,6 @@ dialog button {
   </div>
 </section>
 
-<!-- MUZYKA -->
 <section id="muzyka">
   <h2>Muzyka</h2>
   <input id="search" type="search" placeholder="Szukaj utworu..." aria-label="Szukaj">
@@ -551,97 +395,49 @@ dialog button {
   </div>
   <div id="songs" class="grid"></div>
   <div id="stale" class="grid">
-    <!-- YouTube teledyski -->
     <div class="card" data-link="https://www.youtube.com/watch?v=Wpwtn7ESpu0">
       <h3>DJ Crejzol – Życie jest za krótkie</h3>
-      <button class="play" data-src="https://www.youtube.com/embed/Wpwtn7ESpu0" aria-label="Odtwórz">
-        <img src="https://i.ytimg.com/vi/Wpwtn7ESpu0/hqdefault.jpg" alt="" loading="lazy"><span>▶</span>
-      </button>
+      <button class="play" data-src="https://www.youtube.com/embed/Wpwtn7ESpu0"><img src="https://i.ytimg.com/vi/Wpwtn7ESpu0/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
     </div>
     <div class="card" data-link="https://www.youtube.com/watch?v=jggTp2d7X1g">
       <h3>DJ Crejzol – Blisko Tak</h3>
-      <button class="play" data-src="https://www.youtube.com/embed/jggTp2d7X1g" aria-label="Odtwórz">
-        <img src="https://i.ytimg.com/vi/jggTp2d7X1g/hqdefault.jpg" alt="" loading="lazy"><span>▶</span>
-      </button>
+      <button class="play" data-src="https://www.youtube.com/embed/jggTp2d7X1g"><img src="https://i.ytimg.com/vi/jggTp2d7X1g/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
     </div>
     <div class="card" data-link="https://www.youtube.com/watch?v=gpn3lYMlGU0">
       <h3>DJ Crejzol – Królówka</h3>
-      <button class="play" data-src="https://www.youtube.com/embed/gpn3lYMlGU0" aria-label="Odtwórz">
-        <img src="https://i.ytimg.com/vi/gpn3lYMlGU0/hqdefault.jpg" alt="" loading="lazy"><span>▶</span>
-      </button>
+      <button class="play" data-src="https://www.youtube.com/embed/gpn3lYMlGU0"><img src="https://i.ytimg.com/vi/gpn3lYMlGU0/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
     </div>
     <div class="card" data-link="https://www.youtube.com/watch?v=C8PR2FXOjRs">
       <h3>DJ Crejzol – Modlę się o Ciebie Dziewczyno</h3>
-      <button class="play" data-src="https://www.youtube.com/embed/C8PR2FXOjRs" aria-label="Odtwórz">
-        <img src="https://i.ytimg.com/vi/C8PR2FXOjRs/hqdefault.jpg" alt="" loading="lazy"><span>▶</span>
-      </button>
+      <button class="play" data-src="https://www.youtube.com/embed/C8PR2FXOjRs"><img src="https://i.ytimg.com/vi/C8PR2FXOjRs/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
     </div>
     <div class="card" data-link="https://www.youtube.com/watch?v=9zhFcVz6d-Q">
       <h3>DJ Crejzol – Bliska</h3>
-      <button class="play" data-src="https://www.youtube.com/embed/9zhFcVz6d-Q" aria-label="Odtwórz">
-        <img src="https://i.ytimg.com/vi/9zhFcVz6d-Q/hqdefault.jpg" alt="" loading="lazy"><span>▶</span>
-      </button>
+      <button class="play" data-src="https://www.youtube.com/embed/9zhFcVz6d-Q"><img src="https://i.ytimg.com/vi/9zhFcVz6d-Q/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
     </div>
     <div class="card" data-link="https://www.youtube.com/watch?v=C4c-RLmI-iI">
       <h3>DJ Crejzol – Serce boli</h3>
-      <button class="play" data-src="https://www.youtube.com/embed/C4c-RLmI-iI" aria-label="Odtwórz">
-        <img src="https://i.ytimg.com/vi/C4c-RLmI-iI/hqdefault.jpg" alt="" loading="lazy"><span>▶</span>
-      </button>
+      <button class="play" data-src="https://www.youtube.com/embed/C4c-RLmI-iI"><img src="https://i.ytimg.com/vi/C4c-RLmI-iI/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
     </div>
-    <!-- Shorts -->
     <div class="card" data-link="https://www.youtube.com/shorts/dQmxsN4RR3s">
       <h3>DJ Crejzol – zielone włoskie orzechy</h3>
-      <button class="play tt" data-src="https://www.youtube.com/embed/dQmxsN4RR3s" aria-label="Odtwórz">
-        <img src="https://i.ytimg.com/vi/dQmxsN4RR3s/hqdefault.jpg" alt="" loading="lazy"><span>▶</span>
-      </button>
+      <button class="play tt" data-src="https://www.youtube.com/embed/dQmxsN4RR3s"><img src="https://i.ytimg.com/vi/dQmxsN4RR3s/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
     </div>
     <div class="card" data-link="https://www.youtube.com/shorts/j4zGt_SLoTE">
       <h3>DJ Crejzol – Ty piękna</h3>
-      <button class="play tt" data-src="https://www.youtube.com/embed/j4zGt_SLoTE" aria-label="Odtwórz">
-        <img src="https://i.ytimg.com/vi/j4zGt_SLoTE/hqdefault.jpg" alt="" loading="lazy"><span>▶</span>
-      </button>
+      <button class="play tt" data-src="https://www.youtube.com/embed/j4zGt_SLoTE"><img src="https://i.ytimg.com/vi/j4zGt_SLoTE/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
     </div>
     <div class="card" data-link="https://www.youtube.com/shorts/mZsK1KOVw98">
       <h3>DJ Crejzol – dziękuję kochanie</h3>
-      <button class="play tt" data-src="https://www.youtube.com/embed/mZsK1KOVw98" aria-label="Odtwórz">
-        <img src="https://i.ytimg.com/vi/mZsK1KOVw98/hqdefault.jpg" alt="" loading="lazy"><span>▶</span>
-      </button>
+      <button class="play tt" data-src="https://www.youtube.com/embed/mZsK1KOVw98"><img src="https://i.ytimg.com/vi/mZsK1KOVw98/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
     </div>
     <div class="card" data-link="https://www.youtube.com/shorts/tjd-Xgq3z2M">
       <h3>szalała szalała – dj crejzol</h3>
-      <button class="play tt" data-src="https://www.youtube.com/embed/tjd-Xgq3z2M" aria-label="Odtwórz">
-        <img src="https://i.ytimg.com/vi/tjd-Xgq3z2M/hqdefault.jpg" alt="" loading="lazy"><span>▶</span>
-      </button>
-    </div>
-    <!-- TikTok -->
-    <div class="card" data-link="https://www.tiktok.com/@crejzol33l/video/7709630073854348577">
-      <h3>TikTok 1</h3>
-      <button class="play tt" data-src="https://www.tiktok.com/player/v1/7709630073854348577?description=1" aria-label="Odtwórz">
-        <img class="logo" alt=""><span>▶</span>
-      </button>
-    </div>
-    <div class="card" data-link="https://www.tiktok.com/@crejzol33l/video/7703288042995420449">
-      <h3>TikTok 2</h3>
-      <button class="play tt" data-src="https://www.tiktok.com/player/v1/7703288042995420449?description=1" aria-label="Odtwórz">
-        <img class="logo" alt=""><span>▶</span>
-      </button>
-    </div>
-    <div class="card" data-link="https://www.tiktok.com/@crejzol33l/video/7720402288757558567">
-      <h3>TikTok 3</h3>
-      <button class="play tt" data-src="https://www.tiktok.com/player/v1/7720402288757558567?description=1" aria-label="Odtwórz">
-        <img class="logo" alt=""><span>▶</span>
-      </button>
-    </div>
-    <div class="card" data-link="https://www.tiktok.com/@crejzol33l/video/7717379458692435239">
-      <h3>TikTok 4</h3>
-      <button class="play tt" data-src="https://www.tiktok.com/player/v1/7717379458692435239?description=1" aria-label="Odtwórz">
-        <img class="logo" alt=""><span>▶</span>
-      </button>
+      <button class="play tt" data-src="https://www.youtube.com/embed/tjd-Xgq3z2M"><img src="https://i.ytimg.com/vi/tjd-Xgq3z2M/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>
     </div>
   </div>
 </section>
 
-<!-- O MNIE -->
 <section id="omnie" class="two">
   <div class="rv">
     <h2>O mnie</h2>
@@ -649,11 +445,11 @@ dialog button {
 
 W jego repertuarze ważne miejsce zajmują tytuły o uczuciach: „Ty piękna”, „Ty Kochanie”, „Dziękuję kochanie”, „Modlę się o Ciebie dziewczyno” czy „Serce boli”. Obok nich są „Życie jest za krótkie”, „Blisko tak”, „Bliska”, „Szalała szalała” i „Zielone włoskie orzechy”.
 
-Swoją muzykę publikuje na YouTube i TikToku. Wita słuchaczy po prostu: „Witam serdecznie, Dj Crejzol”. Włącz płytę, posłuchaj i zostań na dłużej.</p>
+Swoją muzykę publikuje na YouTube i TikToku. Wita słuchaczy po prostu: „Witam serdecznie, Dj Crejzol”.</p>
     <div class="tags">
       <span class="tag">📍 Królówka</span>
       <span class="tag">🎧 Twórca cyfrowy</span>
-      <a class="btn gold" href="#muzyka" style="margin-left:4px">Posłuchaj utworów</a>
+      <a class="btn gold" href="#muzyka">Posłuchaj</a>
     </div>
   </div>
   <div class="rv">
@@ -661,18 +457,14 @@ Swoją muzykę publikuje na YouTube i TikToku. Wita słuchaczy po prostu: „Wit
   </div>
 </section>
 
-<!-- GALERIA -->
 <section id="galeria">
   <h2>Galeria</h2>
-  <div id="gal">
-    <!-- Zdjęcia z oryginalnej strony – base64 zostawiamy na razie puste, dodać można później -->
-  </div>
+  <div id="gal"></div>
 </section>
 
-<!-- PADY -->
 <section id="pady">
   <h2>Zagraj jak Crejzol</h2>
-  <p style="color:var(--muted);margin-bottom:24px">Stukaj w pady albo użyj klawiszy 1–4.</p>
+  <p style="color:var(--muted);margin-bottom:22px">Stukaj w pady albo użyj klawiszy 1–4.</p>
   <div class="pads">
     <button>Stopa</button>
     <button>Klask</button>
@@ -681,85 +473,95 @@ Swoją muzykę publikuje na YouTube i TikToku. Wita słuchaczy po prostu: „Wit
   </div>
 </section>
 
-<!-- YOUTUBE -->
 <section id="youtube">
   <h2>YouTube</h2>
-  <p>
-    <a class="btn gold" href="https://www.youtube.com/@Crejzol31Crejzol?sub_confirmation=1" target="_blank" rel="noopener">Subskrybuj</a>
-  </p>
+  <a class="btn gold" href="https://www.youtube.com/@Crejzol31Crejzol?sub_confirmation=1" target="_blank" rel="noopener">Subskrybuj</a>
   <div class="stats">
     <div class="stat-box">Subskrybenci<b id="subs">–</b></div>
     <div class="stat-box">Wyświetlenia<b id="views">–</b></div>
     <div class="stat-box">Filmy<b id="vids">–</b></div>
   </div>
-  <p id="ytmsg">Pobieram dane…</p>
-  <div id="ytlists"></div>
+  <p id="ytmsg" style="color:var(--muted)">Pobieram dane…</p>
 </section>
 
-<!-- TIKTOK -->
 <section id="tiktok">
   <h2>TikTok</h2>
-  <p id="since"></p>
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px">
+    <img id="tt-avatar" alt="DJ Crejzol" style="width:72px;height:72px;border-radius:50%;border:2px solid var(--gold);object-fit:cover">
+    <div>
+      <b style="font-size:1.15rem">@crejzol33l</b>
+      <p id="since" style="color:var(--muted);font-size:0.9rem"></p>
+    </div>
+  </div>
   <div id="ttbox" hidden>
     <div class="stats">
       <div class="stat-box">Obserwujący<b id="ttf">–</b></div>
       <div class="stat-box">Polubienia<b id="ttl">–</b></div>
     </div>
   </div>
-  <a class="btn gold" href="https://www.tiktok.com/@crejzol33l" target="_blank" rel="noopener" style="margin-top:16px;display:inline-flex">Obserwuj</a>
+  <a class="btn gold" href="https://www.tiktok.com/@crejzol33l" target="_blank" rel="noopener">Obserwuj</a>
 </section>
 
-<!-- KONTAKT -->
 <section id="kontakt">
   <h2>Kontakt i social media</h2>
-  <p style="color:var(--muted)">Znajdź DJ Crejzola i napisz do niego.</p>
-  <div id="social" class="btn-row" style="margin-top:20px"></div>
+  <p style="color:var(--muted)">Znajdź DJ Crejzola.</p>
+  <div id="social" class="btn-row" style="margin-top:18px"></div>
+  <p style="margin-top:28px;color:var(--muted);font-size:0.9rem">
+    Strona stworzona przez <a href="https://www.tiktok.com/@pr0bl3m29" target="_blank" rel="noopener" style="color:var(--gold)">@pr0bl3m29</a>
+  </p>
 </section>
 
-<!-- ADMIN -->
 <section id="admin">
   <details>
-    <summary>Logowanie, rejestracja i panel admina</summary>
+    <summary>Logowanie / Panel admina</summary>
     <form id="login">
       <input name="email" type="email" placeholder="E-mail" required>
       <input name="pass" type="password" placeholder="Hasło" required>
       <button type="submit">Zaloguj się</button>
     </form>
     <form id="reg">
-      <b>Nie masz konta? Zarejestruj się</b>
+      <b>Rejestracja</b>
       <input name="email" type="email" placeholder="E-mail" required>
-      <input name="pass" type="password" placeholder="Hasło (min. 8 znaków)" minlength="8" required>
+      <input name="pass" type="password" placeholder="Hasło (min. 8)" minlength="8" required>
       <button type="submit">Załóż konto</button>
     </form>
-    <button id="out2" type="button" hidden>Wyloguj się</button>
+    <button id="out2" type="button" hidden>Wyloguj</button>
     <div id="panel" hidden>
       <form id="add">
         <b>Dodaj utwór</b>
         <input name="title" placeholder="Tytuł" required>
-        <input name="url" type="url" placeholder="Link YouTube lub TikTok">
-        <label>albo MP3 <input name="file" type="file" accept=".mp3,audio/mpeg"></label>
-        <button type="submit">Dodaj utwór</button>
+        <input name="url" type="url" placeholder="Link YouTube / TikTok">
+        <label>lub MP3 <input name="file" type="file" accept=".mp3,audio/mpeg"></label>
+        <button type="submit">Dodaj</button>
       </form>
       <form id="photo">
         <b>Zdjęcie profilowe</b>
         <input name="file" type="file" accept="image/*" required>
-        <button type="submit">Zapisz zdjęcie</button>
+        <button type="submit">Zapisz</button>
       </form>
       <form id="tresc">
-        <b>Treści i linki</b>
-        <label>Biografia<br><textarea name="bio" rows="6" style="width:100%"></textarea></label>
-        <input name="since" placeholder="Na TikToku od (np. marzec 2024)">
-        <input name="Instagram" type="url" placeholder="Link Instagram">
-        <input name="Spotify" type="url" placeholder="Link Spotify">
-        <input name="Facebook" type="url" placeholder="Link Facebook">
-        <input name="E-mail" type="email" placeholder="E-mail do kontaktu">
-        <input name="followers" type="number" min="0" placeholder="TikTok: obserwujący">
-        <input name="likes" type="number" min="0" placeholder="TikTok: polubienia">
-        <button type="submit">Zapisz treści</button>
+        <b>Treści + efekt sezonowy</b>
+        <label>Biografia<br><textarea name="bio" rows="5" style="width:100%"></textarea></label>
+        <input name="since" placeholder="Na TikToku od...">
+        <input name="Instagram" type="url" placeholder="Instagram">
+        <input name="Spotify" type="url" placeholder="Spotify">
+        <input name="Facebook" type="url" placeholder="Facebook">
+        <input name="E-mail" type="email" placeholder="E-mail">
+        <input name="followers" type="number" min="0" placeholder="TikTok obserwujący">
+        <input name="likes" type="number" min="0" placeholder="TikTok polubienia">
+        <label>Efekt sezonowy dla wszystkich
+          <select name="season">
+            <option value="none">Brak</option>
+            <option value="snow">Zima – śnieżynki</option>
+            <option value="flowers">Wiosna – kwiatki</option>
+            <option value="sand">Lato – piasek</option>
+          </select>
+        </label>
+        <button type="submit">Zapisz</button>
       </form>
-      <button id="logout">Wyloguj się</button>
+      <button id="logout">Wyloguj</button>
     </div>
-    <p id="msg" role="status"></p>
+    <p id="msg"></p>
   </details>
 </section>
 
@@ -768,15 +570,10 @@ Swoją muzykę publikuje na YouTube i TikToku. Wita słuchaczy po prostu: „Wit
   © 2026 · <a href="#hero">Wróć na górę</a>
 </footer>
 
-<dialog id="box">
-  <img alt="">
-  <br>
-  <button>Zamknij</button>
-</dialog>
+<dialog id="box"><img alt=""><br><button>Zamknij</button></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-// ========== SUPABASE ==========
 const URL_SB = 'https://xkzajuxcdwtbzashmjtv.supabase.co';
 const KEY = 'sb_publishable_lPpF4TM09pSpvd7oalo7Yw_P4ERPAEI';
 const $ = s => document.querySelector(s);
@@ -787,381 +584,44 @@ let admin = false;
 const LINKI = {
   YouTube: 'https://www.youtube.com/@Crejzol31Crejzol',
   TikTok: 'https://www.tiktok.com/@crejzol33l',
-  Instagram: '',
+  Instagram: 'https://www.instagram.com/crejzol31/',
   Spotify: '',
   Facebook: 'https://www.facebook.com/szczepan.mucha.7/',
   'E-mail': ''
 };
 
-// ========== SOCIAL LINKS ==========
+/* Główne zdjęcie – to, które wysłałeś.
+   Na razie używamy placeholder. 
+   Po wrzuceniu zdjęcia do Supabase Storage podmień poniższy URL. */
+const MAIN_PHOTO = ''; // ← tutaj wklej publiczny URL zdjęcia z Supabase Storage
+
+function setMainPhoto(url) {
+  if (!url) return;
+  $('#avatar').style.backgroundImage = `url("${url}")`;
+  $('#about-img').src = url;
+  $('#tt-avatar').src = url;
+}
+
 function linki() {
   const box = $('#social');
   box.innerHTML = '';
-  const icons = { YouTube: '▶', TikTok: '♪', Instagram: '◎', Spotify: '≋', Facebook: 'f', 'E-mail': '✉' };
-  for (const [n, u] of Object.entries(LINKI)) {
+  const icons = {YouTube:'▶',TikTok:'♪',Instagram:'◎',Spotify:'≋',Facebook:'f','E-mail':'✉'};
+  for (const [n,u] of Object.entries(LINKI)) {
     const el = document.createElement(u ? 'a' : 'span');
     el.className = 'btn';
-    el.textContent = (icons[n] || '') + ' ' + n + (u ? '' : ' – wkrótce');
-    if (u) {
-      el.href = n === 'E-mail' ? 'mailto:' + u : u;
-      el.target = '_blank';
-      el.rel = 'noopener';
-    } else {
-      el.style.opacity = 0.45;
-    }
+    el.textContent = (icons[n]||'') + ' ' + n + (u ? '' : ' – wkrótce');
+    if (u) { el.href = n==='E-mail' ? 'mailto:'+u : u; el.target='_blank'; el.rel='noopener'; }
+    else el.style.opacity = 0.45;
     box.append(el);
   }
 }
 linki();
 
-// ========== MUSIC PLAY ==========
+/* PLAY */
 let playing = null;
 document.querySelectorAll('.play').forEach(btn => {
   btn.onclick = () => {
     if (playing) playing[0].replaceWith(playing[1]);
     const f = document.createElement('iframe');
     f.className = btn.classList.contains('tt') ? 'tt' : '';
-    f.allow = 'autoplay; encrypted-media; fullscreen';
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.title = btn.getAttribute('aria-label');
-    f.src = btn.dataset.src + (btn.dataset.src.includes('?') ? '&' : '?') + 'autoplay=1&playsinline=1';
-    btn.replaceWith(f);
-    playing = [f, btn];
-  };
-});
-
-// ========== FILTER & SEARCH ==========
-let filtr = '';
-function szukaj() {
-  const q = $('#search').value.toLowerCase();
-  document.querySelectorAll('#muzyka .card').forEach(c => {
-    const title = c.querySelector('h3').textContent.toLowerCase();
-    const link = c.dataset.link || '';
-    c.hidden = !title.includes(q) || (filtr && !link.includes(filtr));
-  });
-}
-$('#search').oninput = szukaj;
-document.querySelectorAll('#tabs button').forEach(b => {
-  b.onclick = () => {
-    filtr = b.dataset.f;
-    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
-    szukaj();
-  };
-});
-
-// ========== DISC SPIN ==========
-$('#disc').onclick = () => {
-  $('#disc').classList.toggle('spin');
-  hit(0);
-};
-
-// ========== PADS ==========
-let ac;
-function hit(n) {
-  ac = ac || new AudioContext();
-  const t = ac.currentTime;
-  const g = ac.createGain();
-  g.connect(ac.destination);
-  const len = n === 3 ? 0.8 : n === 2 ? 0.06 : 0.25;
-  g.gain.setValueAtTime(n === 3 ? 0.2 : 0.6, t);
-  g.gain.exponentialRampToValueAtTime(0.001, t + len);
-  let s;
-  if (n === 0 || n === 3) {
-    s = ac.createOscillator();
-    if (n === 3) s.type = 'sawtooth';
-    s.frequency.setValueAtTime(n ? 500 : 150, t);
-    s.frequency.exponentialRampToValueAtTime(n ? 1100 : 40, t + len);
-    s.connect(g);
-  } else {
-    const buf = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate);
-    const d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    s = ac.createBufferSource();
-    s.buffer = buf;
-    const f = ac.createBiquadFilter();
-    f.type = 'highpass';
-    f.frequency.value = n === 2 ? 7000 : 1200;
-    s.connect(f);
-    f.connect(g);
-  }
-  s.start(t);
-  s.stop(t + len);
-}
-document.querySelectorAll('.pads button').forEach((b, i) => b.onclick = () => hit(i));
-addEventListener('keydown', e => {
-  if (!/INPUT|TEXTAREA/.test(e.target.tagName) && '1234'.includes(e.key)) hit(+e.key - 1);
-});
-
-// ========== MENU ==========
-$('#burger').onclick = () => $('#menu').classList.toggle('open');
-document.querySelectorAll('#menu a').forEach(a => a.onclick = () => $('#menu').classList.remove('open'));
-
-// ========== SHARE ==========
-$('#share').onclick = async () => {
-  try {
-    if (navigator.share) await navigator.share({ title: 'DJ CREJZOL', url: location.href });
-    else {
-      await navigator.clipboard.writeText(location.href);
-      $('#share').textContent = 'Skopiowano!';
-      setTimeout(() => $('#share').textContent = 'Udostępnij', 2000);
-    }
-  } catch (e) {}
-};
-
-// ========== GALLERY LIGHTBOX ==========
-$('#gal').onclick = e => {
-  const b = e.target.closest('.ph');
-  if (!b) return;
-  const i = b.querySelector('img');
-  $('#box img').src = i.src;
-  $('#box img').alt = i.alt;
-  $('#box').showModal();
-};
-$('#box').onclick = () => $('#box').close();
-
-// ========== PROGRESS + REVEAL ==========
-addEventListener('scroll', () => {
-  $('#bar').style.transform = `scaleX(${scrollY / (document.body.scrollHeight - innerHeight)})`;
-}, { passive: true });
-
-const io = new IntersectionObserver(es => {
-  es.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    }
-  });
-});
-document.querySelectorAll('.rv').forEach(e => io.observe(e));
-
-// ========== SUPABASE LOGIC ==========
-function media(s) {
-  let el, m;
-  if (s.type === 'mp3') {
-    el = document.createElement('audio');
-    el.controls = true;
-    el.src = s.url;
-    return el;
-  }
-  el = document.createElement('iframe');
-  el.allowFullscreen = true;
-  el.title = s.title;
-  el.referrerPolicy = 'strict-origin-when-cross-origin';
-  if (s.type === 'tiktok') {
-    m = s.url.match(/video\/(\d+)/);
-    el.className = 'tt';
-    el.src = 'https://www.tiktok.com/player/v1/' + m[1];
-  } else {
-    m = s.url.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);
-    el.src = 'https://www.youtube.com/embed/' + m[1];
-  }
-  return el;
-}
-
-function type(u) {
-  if (/(youtube\.com\/(watch\?.*v=|shorts\/)|youtu\.be\/)[\w-]{11}/.test(u)) return 'youtube';
-  if (/tiktok\.com\/@[^/]+\/video\/\d+/.test(u)) return 'tiktok';
-}
-
-async function load() {
-  if (!db) return;
-  const { data, error } = await db.from('songs').select('*').order('created_at', { ascending: false });
-  if (error) return say('Nie udało się wczytać kawałków: ' + error.message);
-  const box = $('#songs');
-  box.innerHTML = '';
-  for (const s of data || []) {
-    const c = document.createElement('div');
-    c.className = 'card';
-    const h = document.createElement('h3');
-    h.textContent = s.title;
-    c.append(h);
-    try { c.append(media(s)); } catch (e) {}
-    if (admin) {
-      const b = document.createElement('button');
-      b.textContent = 'Usuń';
-      b.className = 'btn';
-      b.style.marginTop = '10px';
-      b.onclick = async () => {
-        if (!confirm('Usunąć ten kawałek?')) return;
-        const r = await db.from('songs').delete().eq('id', s.id);
-        r.error ? say(r.error.message) : load();
-      };
-      c.append(b);
-    }
-    box.append(c);
-  }
-  const p = await db.from('profile').select('photo_url').eq('id', 1).maybeSingle();
-  if (p.data?.photo_url) {
-    $('#avatar').style.backgroundImage = `url("${p.data.photo_url}")`;
-    $('#about-img').src = p.data.photo_url;
-  }
-}
-
-async function refresh() {
-  if (!db) return;
-  const { data } = await db.auth.getSession();
-  admin = false;
-  if (data.session) {
-    const r = await db.rpc('is_admin');
-    admin = r.data === true;
-    if (!admin) say('Jesteś zalogowany jako ' + data.session.user.email);
-  }
-  $('#panel').hidden = !admin;
-  $('#login').hidden = $('#reg').hidden = !!data.session;
-  $('#out2').hidden = !data.session || admin;
-  load();
-}
-
-async function upload(file) {
-  const path = Date.now() + '-' + file.name.replace(/[^\w.]+/g, '_');
-  const { error } = await db.storage.from('media').upload(path, file);
-  if (error) throw error;
-  return db.storage.from('media').getPublicUrl(path).data.publicUrl;
-}
-
-function on(id, fn) {
-  $(id).onsubmit = async e => {
-    e.preventDefault();
-    if (!db) return say('Brak połączenia z bazą.');
-    const f = e.target;
-    say('Chwila…');
-    try {
-      await fn(f);
-      f.reset();
-    } catch (err) {
-      say('Błąd: ' + err.message);
-    }
-  };
-}
-
-on('#login', async f => {
-  const { error } = await db.auth.signInWithPassword({ email: f.email.value, password: f.pass.value });
-  if (error) throw error;
-  say('');
-  await refresh();
-});
-
-on('#reg', async f => {
-  const { error } = await db.auth.signUp({
-    email: f.email.value,
-    password: f.pass.value,
-    options: { emailRedirectTo: location.origin + location.pathname }
-  });
-  if (error) throw error;
-  say('Sprawdź pocztę i kliknij link potwierdzający.');
-});
-
-on('#add', async f => {
-  const file = f.file.files[0];
-  let url = f.url.value.trim(), t;
-  if (file) {
-    url = await upload(file);
-    t = 'mp3';
-  } else t = type(url);
-  if (!t) throw new Error('Wklej pełny link do filmu lub wybierz MP3.');
-  const { error } = await db.from('songs').insert({ title: f.title.value, url, type: t });
-  if (error) throw error;
-  say('Dodano kawałek.');
-  load();
-});
-
-on('#photo', async f => {
-  const url = await upload(f.file.files[0]);
-  const { error } = await db.from('profile').upsert({ id: 1, photo_url: url });
-  if (error) throw error;
-  say('Zapisano zdjęcie.');
-  load();
-});
-
-$('#logout').onclick = $('#out2').onclick = async () => {
-  await db?.auth.signOut();
-  say('Wylogowano.');
-  refresh();
-};
-
-// ========== CONTENT ==========
-let dane = {};
-async function tresc() {
-  if (!db) return;
-  const { data } = await db.from('content').select('data').eq('id', 1).maybeSingle();
-  dane = data?.data || {};
-  if (dane.bio) $('#bio').textContent = dane.bio;
-  $('#since').textContent = dane.since ? 'Na TikToku od: ' + dane.since : '';
-  for (const n of ['Instagram', 'Spotify', 'Facebook', 'E-mail']) LINKI[n] = dane[n] || '';
-  linki();
-  const f = $('#tresc');
-  if (f) {
-    for (const n of ['bio', 'since', 'Instagram', 'Spotify', 'Facebook', 'E-mail']) {
-      if (f.elements[n]) f.elements[n].value = dane[n] || (n === 'bio' ? $('#bio').textContent : '');
-    }
-    if (f.elements.followers) f.elements.followers.value = dane.followers ?? '';
-    if (f.elements.likes) f.elements.likes.value = dane.likes ?? '';
-  }
-  const jest = dane.followers != null;
-  $('#ttbox').hidden = !jest;
-  if (jest) {
-    licz($('#ttf'), dane.followers);
-    licz($('#ttl'), dane.likes ?? null);
-  }
-}
-
-async function zapisz(zmiany) {
-  const { data, error } = await db.from('content').update({ data: { ...dane, ...zmiany } }).eq('id', 1).select();
-  if (error) throw error;
-  if (!data.length) throw new Error('Brak uprawnień admina.');
-  await tresc();
-  say('Zapisano.');
-}
-
-on('#tresc', f => {
-  const z = {};
-  for (const n of ['bio', 'since', 'Instagram', 'Spotify', 'Facebook', 'E-mail']) z[n] = f.elements[n].value.trim();
-  for (const n of ['followers', 'likes']) {
-    const v = f.elements[n].value;
-    z[n] = v === '' ? null : Number(v);
-  }
-  if (z.followers !== (dane.followers ?? null) || z.likes !== (dane.likes ?? null)) {
-    z.ttDate = new Date().toISOString();
-  }
-  return zapisz(z);
-});
-
-// ========== YOUTUBE STATS ==========
-const fmt = n => new Intl.NumberFormat('pl-PL', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
-function licz(el, to) {
-  if (to == null) { el.textContent = '–'; return; }
-  const from = +el.dataset.v || 0;
-  const t0 = performance.now();
-  el.dataset.v = to;
-  (function k(t) {
-    const x = Math.max(0, Math.min(1, (t - t0) / 1200));
-    el.textContent = fmt(Math.round(from + (to - from) * x));
-    if (x < 1) requestAnimationFrame(k);
-  })(t0);
-}
-
-async function youtube() {
-  try {
-    const r = await fetch(URL_SB + '/functions/v1/youtube-stats');
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || 'Błąd');
-    licz($('#subs'), d.subs);
-    licz($('#views'), d.views);
-    licz($('#vids'), d.count);
-    $('#ytmsg').textContent = 'Ostatnia aktualizacja: ' + new Date(d.updated).toLocaleString('pl-PL');
-  } catch (e) {
-    $('#ytmsg').textContent = 'Licznik chwilowo niedostępny';
-  }
-}
-
-// ========== INIT ==========
-$('#load').classList.add('done');
-if (db) {
-  tresc();
-  refresh();
-  youtube();
-  setInterval(youtube, 600000);
-}
-</script>
-</body>
-</html>
+    f.allow = 'autoplay; encrypted-media; fullscreen
